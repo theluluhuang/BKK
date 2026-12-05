@@ -328,7 +328,7 @@ function countdown(){const t=dstr(),day=DAYS.find(d=>d.date===t);
  const ms=Date.parse("2027-04-14T09:25:00+08:00")-Date.now();
  if(ms>0)return `<div>距離出發（4/14 09:25 桃園起飛）</div><div><b class="n">${Math.floor(ms/864e5)}</b>天<b class="n">${Math.floor(ms/36e5)%24}</b>時<b class="n">${Math.floor(ms/6e4)%60}</b>分</div><div class="sub">今日 ${t}（曼谷時間）・天氣待確認</div>`;
  return t<=DAYS[4].date?"<b>出發日</b>":"<b>旅程已結束</b><div>記得匯出備份</div>"}
-const hero=()=>`<section class="card hero">${ART}<div class="hb"><h1>曼谷・潑水節 五天四夜</h1><div>2027/4/14（三）– 4/18（日）｜3 人同行</div><span class="chip">宋干節 Songkran</span><span class="chip">老城・市場・泰服</span><div class="cd" id="cd">${countdown()}</div></div></section>`;
+const hero=()=>`<section class="card hero">${ART}<div class="hb"><h1>泰想放假衝一潑🇹🇭</h1><div>2027/4/14（三）– 4/18（日）｜3 人同行</div><span class="chip">宋干節 Songkran</span><span class="chip">老城・市場・泰服</span><div class="cd" id="cd">${countdown()}</div></div></section>`;
 setInterval(()=>{const e=document.getElementById("cd");if(e)e.innerHTML=countdown()},60000);
 const V={
 home(){const r=nextRes();
