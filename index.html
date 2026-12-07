@@ -1,3 +1,9 @@
+
+
+
+
+
+
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -513,7 +519,7 @@ const TBC=[
 ["需要旅客決定","晚餐備案、是否按摩、是否搭運河船"]];
 
 function todayHTML(){const today=dstr(),now=bangkokMinutes(),first=DAYS[0].date,last=DAYS[DAYS.length-1].date;
- if(today<first)return `<div class="card today-card"><span class="sub">出發倒數</span><div class="count-num">${diff(today,first)}<small>天</small></div><div class="sub">2027/4/14（三）搭 CI831 出發；第一站先到飯店放行李</div></div>`;
+ if(today<first)return "";
  if(today>last)return "";
  const d=DAYS.find(x=>x.date===today);if(!d)return "";
  const n=d.items.filter(x=>!x.tr&&x.k!=="air"&&!x.nonav).filter(x=>{const w=timeWindow(x);return !w||w.end>now}),it=n[0];
@@ -946,7 +952,7 @@ function openPoi(id){const p=MAP_POI_BY_ID[id];if(!p)return;let sh=document.getE
 function closePoi(){const sh=document.getElementById("poiSheet");if(sh)sh.hidden=true;document.body.classList.remove("poi-open");if("speechSynthesis" in window)window.speechSynthesis.cancel()}
 /* 全站泰文自動加上發音播放鈕（點餐、口味、店名、短句） */
 function enhanceThai(root){
- if(!root)return;const TH=/[฀-๿]/,RUN=/[฀-๿]+(?:[  ][฀-๿]+)*/g;
+ if(!root)return;const TH=/[฀-๿]/,RUN=/[฀-๿]+(?:[  ][฀-๿]+)*/g;
  const hasBtn=el=>!!el&&(el.matches&&el.matches(".speak-btn")||(el.querySelector&&el.querySelector(":scope > .speak-btn"))||(el.nextElementSibling&&el.nextElementSibling.classList.contains("speak-btn")));
  const nodes=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!p||!TH.test(n.nodeValue))continue;
@@ -1010,3 +1016,7 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
 </script>
 </body>
 </html>
+
+
+
+
