@@ -3,7 +3,6 @@
 
 
 
-
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -519,7 +518,7 @@ const TBC=[
 ["需要旅客決定","晚餐備案、是否按摩、是否搭運河船"]];
 
 function todayHTML(){const today=dstr(),now=bangkokMinutes(),first=DAYS[0].date,last=DAYS[DAYS.length-1].date;
- if(today<first)return "";
+ if(today<first)return `<div class="card today-card"><span class="sub">出發倒數</span><div class="count-num">${diff(today,first)}<small>天</small></div><div class="sub">2027/4/14（三）搭 CI831 出發；第一站先到飯店放行李</div></div>`;
  if(today>last)return "";
  const d=DAYS.find(x=>x.date===today);if(!d)return "";
  const n=d.items.filter(x=>!x.tr&&x.k!=="air"&&!x.nonav).filter(x=>{const w=timeWindow(x);return !w||w.end>now}),it=n[0];
@@ -737,7 +736,6 @@ const V={
 home(){const r=nextRes();
  return `<div class="menu home-menu" aria-label="主要功能捷徑">${[["overview","行程總覽","map"],["list","行前清單","list"],["food/0","餐廳總覽","food"],["daily/1","每日行程","cal"],["budget","旅遊預算","money"],["stay","住宿資訊","bed"]].map(e=>`<a href="#${e[0]}">${IC[e[2]]}<span>${e[1]}</span></a>`).join("")}</div>
  <div class="grid home-shortcuts"><a class="btn" href="#info/prep">行前須知</a><a class="btn" href="#info/tips">交通旅遊 Tips</a><a class="btn" href="#info/seven">泰國必買</a><a class="btn" href="#info/tbc">出發前待確認</a></div>
- ${todayHTML()}
  ${ticket(FL[0])}
  <section class="home-return-group" aria-label="選擇自己的回程航班">
   <div class="home-return-heading"><span><b>選擇你的回程航班</b><small>4/18（日）・點開自己搭乘的班機</small></span><span class="return-count">兩班擇一</span></div>
