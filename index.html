@@ -507,6 +507,27 @@ h2::after{background:linear-gradient(90deg,rgba(190,150,70,.8),rgba(190,150,70,0
 .check,.res-card .check{border-radius:14px!important}
 input[type=text],input[type=search],input[type=date],input[type=time],textarea,select{border-radius:14px!important;border:1px solid var(--hair)!important;background:#fff!important}
 button.done-btn,.done-btn,[data-done]{border-radius:999px!important}
+
+/* Thai line icons */
+.ti{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;margin-right:5px;flex:none}
+.tag .ti{width:1.1em;height:1.1em;margin-right:3px}
+.tr .m .ti{color:#B9852F;width:1.3em;height:1.3em}
+.cheat-card h3 .ti{width:1.35em;height:1.35em;color:#B9852F;margin-right:0}
+.subtabs button .ti{width:1.2em;height:1.2em;margin-right:0;color:#B9852F}.subtabs button.on .ti{color:#FFE9A8}
+.budget-est-icon .ti{width:26px;height:26px;margin:0;color:#B9852F;stroke-width:1.4}
+.budget-est-icon{display:grid;place-items:center;background:#FBF1D8!important;border-radius:14px}
+
+.dish-line{margin:2px 0 0!important}.dish-line .ti{color:#B03A2E;margin-right:1px;width:1.05em;height:1.05em}
+.bi{display:block!important}.buy-cat h3 .ti{color:#B9852F;width:1.3em;height:1.3em}
+
+.ti{vertical-align:-.2em;margin-right:.35em;color:#B9852F}
+h2 .ti,.poi-box h4 .ti{width:1.15em;height:1.15em}
+.budget-icon .ti{margin:0;width:1.5em;height:1.5em;color:#B9852F}
+.poi-ic .ti{width:1.2em;height:1.2em}
+.ni .ti{margin:0;color:currentColor}
+.mid i .ti{margin:0;color:currentColor}
+.weather .wx-main .ti{width:1.3em;height:1.3em}
+button .ti{color:currentColor;margin-right:.3em}
 </style>
 </head>
 <body>
@@ -523,10 +544,49 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const map=q=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q);
 const ext=(t,u)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-const nav=(q,g,x)=>`<div class="navrow"><a class="btn" href="${map(q)}" target="_blank" rel="noopener"><span class="ni" aria-hidden="true">📍</span>Google Maps 導航</a><button type="button" class="btn grab-btn" data-grab="${String(g||q).replace(/"/g,"&quot;")}" aria-label="複製目的地並開啟 Grab"><span class="ni" aria-hidden="true">🚕</span>Grab</button>${x||""}</div>`;
+const nav=(q,g,x)=>`<div class="navrow"><a class="btn" href="${map(q)}" target="_blank" rel="noopener"><span class="ni" aria-hidden="true">${TI("pin")}</span>Google Maps 導航</a><button type="button" class="btn grab-btn" data-grab="${String(g||q).replace(/"/g,"&quot;")}" aria-label="複製目的地並開啟 Grab"><span class="ni" aria-hidden="true">${TI("taxi")}</span>Grab</button>${x||""}</div>`;
 const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const row=(k,v)=>v?`<div class="row"><b>${k}</b><div>${Array.isArray(v)?list(v):v}</div></div>`:"";
 const TB='<span class="tag tbc">待確認</span>';
+const TIP={sight:"M12 2.5v3.2M8.2 18C8.2 13 10 9.5 12 5.7c2 3.800 3.800 7.300 3.800 12.300M5.500 21h13M6.700 18h10.600M9.700 13.800h4.600",
+food:"M3.500 11.500h17c0 4.700-3.600 7.500-8.500 7.500s-8.500-2.800-8.500-7.500zM12 11C9.600 9 9.600 5.800 12 3c2.400 2.800 2.400 6 0 8zM7.400 11C5.900 9.600 5.900 8 6.800 6.500M16.600 11c1.500-1.400 1.500-3 .6-4.500",
+shop:"M4 10h16l-1.600 9.500H5.600zM8.500 10 11 4.500M15.500 10 13 4.500M9.500 14v2.500M14.500 14v2.500",
+air:"M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z",
+hotel:"M3 19V6.500M3 14.500h18V19M21 14.500v-2.200A3 3 0 0 0 18 9.300h-7v5.200M6.800 12.200h.1",
+massage:"M12 19c-3.200-1.800-4.400-5-4-8.500 2.200 1.200 3.500 3 4 5.500.5-2.500 1.800-4.300 4-5.500.4 3.500-.8 6.700-4 8.500zM12 19c-4 .2-7.200-1.200-9.200-4 3.200-.2 5.700.5 7.700 2.200M12 19c4 .2 7.200-1.200 9.200-4-3.200-.2-5.700.5-7.700 2.200",
+misc:"M3 16.500h15M5 16.500V11l4-3.200h6.200l3 3.700v5M9 8v3.500M3 16.500a2.300 2.300 0 1 0 4.600 0M13.400 16.500a2.300 2.300 0 1 0 4.600 0",
+taxi:"M3 16.500h15M5 16.500V11l4-3.200h6.200l3 3.700v5M9 8v3.500M3 16.500a2.300 2.300 0 1 0 4.600 0M13.400 16.500a2.300 2.300 0 1 0 4.600 0",
+pay:"M3 6.500h18v12H3zM3 10.500h18M6.500 15h4",
+bag:"M7 8.500h10V20H7zM10 8.500V5.500h4v3M10 12v5M14 12v5",
+pill:"M8.500 4.500 4.500 8.500a4.200 4.200 0 0 0 6 6l4-4a4.200 4.200 0 0 0-6-6zM7 10l4 4M13 17.500l3 3M17 13.500a3.500 3.500 0 0 1 3.500 3.500",
+pin:"M12 21s6-5.300 6-10a6 6 0 0 0-12 0c0 4.700 6 10 6 10zM12 13a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z",
+shield:"M12 3l7 3v5.500c0 4.500-3 7.700-7 9.500-4-1.800-7-5-7-9.500V6zM12 9v4.200M12 16.200v.1",
+cup:"M6 8.500h12l-1.500 11.500h-9zM6 8.500 5.500 5h13L18 8.500M12 12v4",
+chili:"M16.500 5c.4 1-.4 2.200-1.600 2.500C10 8 6 12 5 19c6-1 11-4 11.500-10.500.6-.4 1-1.200 1-2",
+ticket:"M3 9V7h18v2a2.500 2.500 0 0 0 0 5v3H3v-3a2.500 2.500 0 0 0 0-5zM14 7v10",
+dress:"M8 4l4 3 4-3 4 4-3 2v10H7V10L4 8z",
+receipt:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+sun:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400",
+cloud:"M7 18h10a4 4 0 0 0 .6-7.950A5.500 5.500 0 0 0 7 9.500 4.300 4.300 0 0 0 7 18z",
+rain:"M7 15h10a3.500 3.500 0 0 0 .5-6.950A5 5 0 0 0 7.500 7.500 3.800 3.800 0 0 0 7 15zM8.500 18l-1 2M12.500 18l-1 2M16.500 18l-1 2",
+storm:"M7 14h10a3.500 3.500 0 0 0 .5-6.950A5 5 0 0 0 7.500 6.500 3.800 3.800 0 0 0 7 14zM12.500 14l-2 3.500h3L11.500 21",
+part:"M9 9.500a3.500 3.500 0 1 1 5.500 2.800M9 3v1.500M3.500 9H5M5.300 5.300l1 1M7 19h10a3.500 3.500 0 0 0 .5-6.950A5 5 0 0 0 8 12.500 3.300 3.300 0 0 0 7 19z",
+circ:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z",
+checkc:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.200 12.200l2.800 2.800 4.800-5",
+spark:"M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM18.500 16.500l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7z",
+thumb:"M7 11v9H4v-9zM7 11l4-7c1.500 0 2.500 1 2.200 2.500L12.700 9H18a2 2 0 0 1 2 2.300l-1 6.500a2 2 0 0 1-2 1.700H7",
+clock:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.500l3 1.700",
+cal:"M4 6.500h16V20H4zM4 10.500h16M8 4v4M16 4v4",
+plus:"M12 5v14M5 12h14",
+chart:"M5 20V10M12 20V4M19 20v-7M3.500 20h17",
+coin:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM14.500 9.200c-.6-.7-1.500-1-2.500-1-1.400 0-2.500.7-2.500 1.800 0 2.500 5 1.200 5 3.700 0 1.100-1.100 1.800-2.500 1.800-1 0-2-.4-2.600-1.100M12 7v1.200M12 15.800V17",
+note:"M6 3.500h12v17H6zM9 8h6M9 11.500h6M9 15h3.500",
+warn:"M12 4 21 19.500H3zM12 10v4.200M12 16.800v.1",
+ban:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM6.300 6.300l11.400 11.400",
+drop:"M12 3.500c3.500 4.200 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0c0-3 2-5.800 5.500-10z",
+boat:"M3.500 15h17l-2.500 4.500H6zM12 15V4l5 8.500h-5M12 6.500 8 12.500h4",
+paw:"M12 20c-3 0-5-1.700-5-3.800 0-2.200 2.200-4.200 5-4.200s5 2 5 4.200c0 2.100-2 3.800-5 3.800zM5.500 9.500h.1M9.500 6h.1M14.500 6h.1M18.500 9.500h.1"};
+const TI=(k,c)=>`<svg class="ti${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${TIP[k]||TIP.misc}"/></svg>`;
 const KN={sight:"景點",food:"美食",shop:"購物",air:"航班",hotel:"住宿",massage:"按摩",misc:"其他"};
 
 /* 景點卡：k 類別, t 時間, n 名稱, l 當地名稱, d 介紹 */
@@ -734,18 +794,18 @@ function tbcAuto(){const F=[["hours","營業時間"],["price","價格"],["how","
  if(fl.length)out.push(`<div class="card"><h3>餐廳資料</h3>${fl.join("")}</div>`);
  return `<p class="sub">以下由各行程卡與餐廳資料自動彙整；確認後按「已確認」，會記在這支手機上。</p>`+out.join("")}
 const BUY=[
-["🍿 零食",[
+["零食",[
 ["榴槤脆片／皇家 Royal 水果乾","部落客「誠實排行」把榴槤脆片排第一；風傳媒 2026 清單也列 Royal 水果乾。榴槤味重，怕味道的人選芒果或綜合款，並分袋密封。"],
 ["Bento 魷魚片","約 ฿19–30（Funliday）。辣度看包裝顏色，炭烤口味最辣；不吃辣先看包裝。"],
 ["Taokaenoi 小老闆海苔","約 ฿20（Funliday）。脆片比捲片耐壓，捲片易碎。"],
 ["Koh-Kae 大哥花生豆","約 ฿31–62（Funliday）。椰奶、芥末等口味，包裝好分送。"],
 ["Pringles 泰式蝦味／鹹蛋黃洋芋片","泰國限定口味，易碎，建議放手提行李。"],
 ["Pretz／Pocky 泰國限定口味","約 ฿12–18（Funliday）；評價兩極，先小量試。"]],"價格皆為 Big C 參考價；7-Eleven 也買得到部分品項。"],
-["🍵 茶、蜂蜜與料理包",[
+["茶、蜂蜜與料理包",[
 ["手標 ChaTraMue 茶包／茶粉","紅標為一般泰奶、金標偏濃（風傳媒 2026）；Big C 參考價約 ฿90–290（Funliday）。茶粉比即飲瓶輕。"],
 ["皇家 Royal 蜂蜜","約 ฿35–40／瓶（風傳媒 2026）；液體，放託運並包好防漏。"],
 ["Blue Elephant 咖哩料理包","約 ฿59–68（Funliday），為醬包不含肉；也列在風傳媒機場清單。入境前仍看標示。"]],""],
-["💊 藥妝與日用",[
+["藥妝與日用",[
 ["綠色青草膏、雙頭鼻通","鼻通約 ฿90–110（風傳媒 2026）；氣味與使用感因人而異，外用品不當藥品替代。"],
 ["Tiger Balm／Counterpain","Tiger Balm 約 ฿56–409、Counterpain 約 ฿79–1,480（Funliday）；貼布有冷感與熱感兩種。"],
 ["Dentiste 牙膏","約 ฿135–300（Funliday）。"],
@@ -770,7 +830,7 @@ const diff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 function allReservations(){return RES.concat(Array.isArray(S.resCustom)?S.resCustom:[])}
 function reservationScheduleHTML(){
  const rows=allReservations().filter(r=>!(S.res[r.id]||{}).done).map(r=>({r,open:openDate(r)})).sort((a,b)=>String(a.open||a.r.date).localeCompare(String(b.open||b.r.date)));
- return `<div class="card"><h3>🗓️ 訂位開放時程</h3><p class="sub">依餐廳提供的開放規則推算；沒有明確規則的項目會標示待確認，請以店家實際公告為準。</p>${rows.map(({r,open})=>`<div class="row"><b>${open||'待確認'}</b><div><strong>${esc(r.n)}</strong><div class="sub">用餐 ${esc(r.date||'日期待定')} ${esc(r.time||'')}｜${esc(r.open||'開放日期待確認')}</div></div></div>`).join('')||'<p>目前沒有待處理的預約項目。</p>'}</div>`;
+ return `<div class="card"><h3>${TI("cal")}訂位開放時程</h3><p class="sub">依餐廳提供的開放規則推算；沒有明確規則的項目會標示待確認，請以店家實際公告為準。</p>${rows.map(({r,open})=>`<div class="row"><b>${open||'待確認'}</b><div><strong>${esc(r.n)}</strong><div class="sub">用餐 ${esc(r.date||'日期待定')} ${esc(r.time||'')}｜${esc(r.open||'開放日期待確認')}</div></div></div>`).join('')||'<p>目前沒有待處理的預約項目。</p>'}</div>`;
 }
 function openDate(r){const rule=(S.res[r.id]||{}).open??r.open;const m=String(rule).match(/(\d+)\s*(個月|天)前/);if(!m)return null;const d=new Date(r.date+"T00:00:00Z");if(m[2]==="天")d.setUTCDate(d.getUTCDate()-+m[1]);else{const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-+m[1]);const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();const first=/每月\s*1\s*日/.test(rule);d.setUTCDate(first?1:Math.min(day,last))}return d.toISOString().slice(0,10)}
 function status(r){const u=S.res[r.id]||{};if(u.done)return["ok","已完成"];if(dstr()>(u.date||r.date))return["tbc","日期已過"];const rule=(S.res[r.id]||{}).open??r.open;const o=openDate(r);if(!o)return["tbc",rule==="可提前聯絡店家"||rule==="可提前訂位"?"可開始聯絡／訂位":"開放規則待確認"];const n=diff(dstr(),o);return n>0?["k-air",`尚未開放，還有 ${n} 天（${o}）`]:["k-sight","已開放，請預約"]}
@@ -803,11 +863,11 @@ function timeWindow(it){const ms=[...String(it.t||"").matchAll(/(\d{1,2}):(\d{2}
 function itineraryAttrs(it,date){const w=timeWindow(it);return w?` data-itinerary="1" data-it-date="${date}" data-it-start="${w.start}" data-it-end="${w.end}"`:""}
 function card(it,id,date){
  const o=S.open[id]?" open":"",timing=itineraryAttrs(it,date),w=timeWindow(it),nowMin=bangkokMinutes(),isNow=!!(w&&dstr()===date&&nowMin>=w.start&&nowMin<w.end),badge=isNow?'<span class="now-badge">目前行程</span>':"";
- if(it.tr){const c=CMP[it.n],publicOption=c?c[0]:it.steps.join("；"),grabOption=c?c[1]:"Grab：輸入起點與目的地即可比較即時車資與抵達時間；三人可共乘，請先確認車型及行李空間。";return `<div class="tr${isNow?" itinerary-current":""}"${timing}><span class="sub tr-time">${it.t}</span><span class="m">🚆 ${it.n}</span>${badge}<div class="box"><ol>${it.steps.map(x=>`<li>${x.startsWith("轉乘：")?"<b>"+x+"</b>":x}</li>`).join("")}</ol><details class="fare-details" data-id="${id}"${o}><summary>票價・時間・備案</summary>${c?row("大眾運輸",publicOption)+row("Grab",grabOption)+row("包車",c[2])+row("步行",c[3]):""}${row("備註",it.more)}</details></div></div>`}
+ if(it.tr){const c=CMP[it.n],publicOption=c?c[0]:it.steps.join("；"),grabOption=c?c[1]:"Grab：輸入起點與目的地即可比較即時車資與抵達時間；三人可共乘，請先確認車型及行李空間。";return `<div class="tr${isNow?" itinerary-current":""}"${timing}><span class="sub tr-time">${it.t}</span><span class="m">${TI("misc")}${it.n}</span>${badge}<div class="box"><ol>${it.steps.map(x=>`<li>${x.startsWith("轉乘：")?"<b>"+x+"</b>":x}</li>`).join("")}</ol><details class="fare-details" data-id="${id}"${o}><summary>票價・時間・備案</summary>${c?row("大眾運輸",publicOption)+row("Grab",grabOption)+row("包車",c[2])+row("步行",c[3]):""}${row("備註",it.more)}</details></div></div>`}
  const mustVisit=it.k==="sight"&&["大皇宮與玉佛寺","臥佛寺","鄭王廟","Talat Noi 老街"].includes(it.n);
  const foodKey=(it.k==="food"||it.n.includes("BENKOFF"))?(it.n.includes("Somsak Pu Ob")?"somsak":it.n.includes("Thai Niyom")?"thainiyom":it.n.includes("Rung Rueang")?"rung":it.n.includes("Thipsamai")?"thip":it.n.includes("The Local")?"local":it.n.includes("SOOKSIAM")?"sooksiam":it.n.includes("Pier 21")?"pier":it.n.includes("Pang Cha")?"pangcha":it.n.includes("Baan Khanitha")?"baan23":it.n.includes("Prai Raya")?"prairaya":it.n.includes("Peppery")?"pepperysea":it.n.includes("Siam Tea Room")?"siamtearoom":it.n.includes("BENKOFF")?"benkoff":it.n.includes("ChaTraMue")?"chatra":it.n.includes("Khlong Lat Mayom")?"stall":it.n.includes("Hong Sieng Kong")?"hong":null):null;
  const award=foodKey&&FOOD[foodKey]?.award;const popular=foodKey&&FOOD[foodKey]?.popular;
- return `<details class="card k-${it.k}${isNow?" itinerary-current":""}${foodKey&&S.done&&S.done["f-"+foodKey]?" is-done":""}" data-id="${id}"${timing}${o}><summary><span class="arrow"></span><span class="sub itinerary-time">${it.t}</span><span class="tags">${badge}<span class="tag k-${it.k}">${KN[it.k]}</span>${mustVisit?`<span class="tag must">必去</span>`:""}${award?`<span class="tag award">${AW(award)}</span>`:""}${popular?`<span class="tag popular">熱門餐廳</span>`:""}</span><h3>${it.n}</h3><div class="sub" lang="th">${it.l}</div>${sumLine(it)}</summary>
+ return `<details class="card k-${it.k}${isNow?" itinerary-current":""}${foodKey&&S.done&&S.done["f-"+foodKey]?" is-done":""}" data-id="${id}"${timing}${o}><summary><span class="arrow"></span><span class="sub itinerary-time">${it.t}</span><span class="tags">${badge}<span class="tag k-${it.k}">${TI(it.k)}${KN[it.k]}</span>${mustVisit?`<span class="tag must">必去</span>`:""}${award?`<span class="tag award">${AW(award)}</span>`:""}${popular?`<span class="tag popular">熱門餐廳</span>`:""}</span><h3>${it.n}</h3><div class="sub" lang="th">${it.l}</div>${sumLine(it)}</summary>
  <p>${it.d||""}</p>${row(foodKey||it.k==="food"?"簡介":"值得去",it.why)}${foodKey&&FOOD[foodKey]?ratingHTML(FOOD[foodKey]):""}${foodKey&&FOOD[foodKey]?row("餐點中泰文",pairedDishHTML(FOOD[foodKey].dish||FOOD[foodKey].n,FOOD[foodKey].dishThai||FOOD[foodKey].l)):""}${foodKey&&FOOD[foodKey]?.servingTip?row("用餐建議",FOOD[foodKey].servingTip):""}${row("建議停留",it.stay)}${row("營業時間",it.hours)}${row("門票消費",it.price)}${row("交通方式",it.how)}${row("注意事項",it.tips)}${row("推薦餐廳",it.recommendation)}${row("餐廳備選",it.backup?`<div class="backup-list"><p><b>備案 1 <span class="star">⭐</span>：</b>${it.backup}</p>${(()=>{const bk=it.backup.includes("Prai Raya")?"prairaya":it.backup.includes("Somtam Nua")?"somtam":null;return bk?pairedDishHTML(FOOD[bk].dish,FOOD[bk].dishThai):""})()}</div>`:"")}${it.nearbyMassage?row("景點附近按摩推薦",`${it.nearbyMassage}${it.nearbyMassageUrl?`<br><span class="links"><a href="${it.nearbyMassageUrl}" target="_blank" rel="noopener">查看按摩店位置 ↗</a></span>`:""}`):""}
  ${foodKey==="pier"?`<section class="say"><b>Pier 21 小提醒</b>${list(["單品常見約 40–90 泰銖","先在櫃台儲值美食街卡，離場前可退回餘額；建議帶少量現金備用"])}</section>`:""}
  ${it.links?row("官方連結",it.links.map(l=>`<span class="links">${ext(l[0],l[1])}</span>`)):""}
@@ -831,7 +891,7 @@ const FL=[["去程 OUTBOUND・3 人","CI831","4/14（三）",["TPE","台北桃�
 ["回程 RETURN・高雄航班","CI840","4/18（日）",["BKK","曼谷蘇凡納布","18:20","泰國時間"],["KHH","高雄小港","22:50","台灣時間"],"約 3 小時 30 分","CAL840"]];
 const end=a=>`<div><div class="code">${a[0]}</div>${a[1]}<div class="tm">${a[2]}</div>${a[3]}</div>`;
 const field=(no,k,t)=>`<label><small class="sub">${t}</small><input data-pass="${no}-${k}" placeholder="待確認" value="${esc((S.pass||{})[no+"-"+k]||"")}"></label>`;
-const ticket=f=>`<section class="pass"><div class="ph"><span>中華航空 China Airlines</span><span>${f[0]}</span></div><div class="route">${end(f[3])}<div class="mid"><i>✈</i>${f[5]}</div>${end(f[4])}</div><div class="perf"></div><div class="stub"><div class="cols"><div><small>航班</small><b>${f[1]}</b></div><div><small>日期</small><b>2027/${f[2]}</b></div>${field(f[1],"term","航廈")}${field(f[1],"gate","登機門")}${field(f[1],"seat","座位")}</div><a class="btn alt" target="_blank" rel="noopener" href="https://flightaware.com/live/flight/${f[6]}">即時狀態 FlightAware</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?q=${f[1]}+flight">Google 查詢</a><div class="code39" aria-hidden="true"></div></div></section>`;
+const ticket=f=>`<section class="pass"><div class="ph"><span>中華航空 China Airlines</span><span>${f[0]}</span></div><div class="route">${end(f[3])}<div class="mid"><i>${TI("air")}</i>${f[5]}</div>${end(f[4])}</div><div class="perf"></div><div class="stub"><div class="cols"><div><small>航班</small><b>${f[1]}</b></div><div><small>日期</small><b>2027/${f[2]}</b></div>${field(f[1],"term","航廈")}${field(f[1],"gate","登機門")}${field(f[1],"seat","座位")}</div><a class="btn alt" target="_blank" rel="noopener" href="https://flightaware.com/live/flight/${f[6]}">即時狀態 FlightAware</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?q=${f[1]}+flight">Google 查詢</a><div class="code39" aria-hidden="true"></div></div></section>`;
 function nextItinerary(){const today=dstr(),now=bangkokMinutes();for(const day of DAYS){if(day.date<today)continue;const schedule=day.items.map(item=>({item,w:timeWindow(item)})).filter(x=>x.w).sort((a,b)=>a.w.start-b.w.start);for(const {item,w} of schedule){if(day.date===today&&now>=w.start&&now<w.end)return {day,item,current:true};if(day.date>today||now<w.start)return {day,item,current:false}}}return null}
 function countdown(){const t=dstr(),ms=Date.parse("2027-04-14T09:25:00+08:00")-Date.now();
  if(t< DAYS[0].date&&ms>0)return `<div>距離出發（4/14 09:25 桃園起飛）</div><div><b class="n">${Math.floor(ms/864e5)}</b>天<b class="n">${Math.floor(ms/36e5)%24}</b>時<b class="n">${Math.floor(ms/6e4)%60}</b>分</div><div class="sub">今日 ${t}（曼谷時間）</div>`;
@@ -847,7 +907,7 @@ const FESTIVAL={
  "2027-04-15":{name:"宋干節傳統新年日",desc:"可留意寺廟祈福與商場文化活動；不安排大型水戰區，遇人潮或封路以安全與大眾運輸優先。"}
 };
 function festivalBadge(date){const f=FESTIVAL[date];return f?`<div class="festival">✿ ${f.name}</div><p class="sub">${f.desc}</p>`:""}
-function weatherIcon(code){if(code===0||code===1)return "☀";if(code===2||code===3||code===45||code===48)return "☁";if(code>=51&&code<=67||code>=80&&code<=82)return "🌧";if(code>=95)return "⛈";return "🌤"}
+function weatherIcon(code){if(code===0||code===1)return TI("sun");if(code===2||code===3||code===45||code===48)return TI("cloud");if(code>=51&&code<=67||code>=80&&code<=82)return TI("rain");if(code>=95)return TI("storm");return TI("part")}
 const WX_CODES={0:"晴朗",1:"大致晴朗",2:"晴時多雲",3:"多雲",45:"有霧",48:"霧凇",51:"毛毛雨",53:"毛毛雨",55:"較強毛毛雨",56:"凍毛毛雨",57:"凍毛毛雨",61:"小雨",63:"中雨",65:"大雨",66:"凍雨",67:"凍雨",71:"小雪",73:"中雪",75:"大雪",77:"雪粒",80:"短暫陣雨",81:"陣雨",82:"強陣雨",85:"陣雪",86:"強陣雪",95:"雷雨",96:"雷雨伴冰雹",99:"強雷雨伴冰雹"};
 let wxCache=null,wxFetchedAt=0,wxPending=null;
 async function getBangkokWeather(){
@@ -861,7 +921,7 @@ async function getBangkokWeather(){
  return wxPending;
 }
 function aprilClimateHTML(date){
- return `<strong>曼谷 4 月季節預估</strong><div class="wx-main">☀️ 炎熱為主｜約 26–35°C</div><div class="wx-meta">逐日預報尚未開放；依 ICAO 曼谷氣候資料，4 月平均最低約 26.1°C、最高約 34.9°C，月平均降雨約 65 mm、約 4 個雨日。午後可能有短暫陣雨，這是氣候參考，不是當日預報。資料：${ext("ICAO 曼谷氣候資料","https://www.icao.int/climatological-information-bangkok")}</div><div class="wx-meta">${date}｜出發前 7–10 天再看逐日預報</div>`;
+ return `<strong>曼谷 4 月季節預估</strong><div class="wx-main">${TI("sun")} 炎熱為主｜約 26–35°C</div><div class="wx-meta">逐日預報尚未開放；依 ICAO 曼谷氣候資料，4 月平均最低約 26.1°C、最高約 34.9°C，月平均降雨約 65 mm、約 4 個雨日。午後可能有短暫陣雨，這是氣候參考，不是當日預報。資料：${ext("ICAO 曼谷氣候資料","https://www.icao.int/climatological-information-bangkok")}</div><div class="wx-meta">${date}｜出發前 7–10 天再看逐日預報</div>`;
 }
 async function updateWeather(){
  const els=[...document.querySelectorAll("[data-weather]")];if(!els.length)return;
@@ -883,7 +943,7 @@ const foodGrab=f=>f.gq||f.n.replace(/（.*?）/g,"").replace(/[^\x00-\x7F]+/g," 
 const GRABMAP=[[/大皇宮/,"Grand Palace Bangkok"],[/臥佛寺/,"Wat Pho Bangkok"],[/鄭王廟/,"Wat Arun Bangkok"],[/Talat Noi 老街/,"Talat Noi Bangkok"],[/Song Wat/,"Song Wat Road Bangkok"],[/四面佛/,"Erawan Shrine Bangkok"],[/Chatuchak/,"Chatuchak Weekend Market"],[/Pier 21/,"Pier 21 Food Terminal Terminal 21 Asok"],[/ChaTraMue/,"ChaTraMue CentralWorld"],[/Pang Cha/,"Pang Cha ICONSIAM"],[/Terminal 21/,"Terminal 21 Asok"],[/Asiatique/,"Asiatique The Riverfront"],[/Healthy Massage/,"Healthy Massage Sukhumvit 19"],[/CentralWorld/,"CentralWorld Bangkok"],[/Siam Paragon/,"Siam Paragon Bangkok"]];
 function grabQ(it){if(it.k==="hotel")return"Sib Kao Hotel Sukhumvit 19, Bangkok";for(const m of GRABMAP)if(m[0].test(it.n))return m[1];if(it.q&&/^[\x20-\x7E]+$/.test(it.q)&&it.q.length>=8)return it.q;const a=it.n.split("：").pop().replace(/（.*?）/g,"").replace(/[^\x00-\x7F]+/g," ").replace(/\s+/g," ").trim();if(a.length>=5)return a+" Bangkok";return it.q&&/[A-Za-z]{4}/.test(it.q)?it.q:(a+" Bangkok").trim()}
 const ratingHTML=f=>{const L=[["Google",f.g?`<span class="rs">${f.g[0]}</span>（${f.g[1]} 則）`:'<span class="na">未查到</span>'],["TripAdvisor",'<span class="na">未查到</span>']];if(f.other)String(f.other).split("；").forEach((x,i)=>L.push([i?"":"其他",x]));L.push(["榜單",f.award||'<span class="na">未列入／未查到</span>']);return `<div class="rating-card"><b class="rt">評分</b><div class="rates">${L.map(r=>`<div class="rl"><span class="rk">${r[0]}</span><span class="rv">${r[1]}</span></div>`).join("")}</div></div>`};
-const doneBtn=(id,lbl)=>`<button type="button" class="done-btn${S.done&&S.done[id]?" on":""}" data-done="${id}" data-lbl="${lbl}" aria-pressed="${!!(S.done&&S.done[id])}">${S.done&&S.done[id]?"✅":"☐"} ${lbl}</button>`;
+const doneBtn=(id,lbl)=>`<button type="button" class="done-btn${S.done&&S.done[id]?" on":""}" data-done="${id}" data-lbl="${lbl}" aria-pressed="${!!(S.done&&S.done[id])}">${TI(S.done&&S.done[id]?"checkc":"circ")} ${lbl}</button>`;
 const eatLbl=k=>/^(benkoff|chatra|hong|swcr|karun)$/.test(k)?"已喝過":"已吃過";
 const sumLine=it=>{const t=String(it.why&&it.why.length>8?it.why:(it.d||it.why||"")).replace(/<[^>]*>/g,"");const f=t.split(/[。；]/)[0].trim();return f?`<div class="sum-line">${esc(f)}</div>`:""};
 const AW=a=>String(a).replace(/^MICHELIN\s*(Guide\s*)?/,"").replace(/（2027）|2027\s*/g,"").replace(/^入選.*/,"Michelin 入選").replace(/^收錄（等級待確認）/,"Michelin 收錄（待確認）").trim().replace(/^$/,"Michelin 入選");
@@ -894,7 +954,7 @@ function destStart(L){const nx=nextItinerary();if(!nx)return 0;const all=nx.day.
 function destPanel(){const L=destList();const au=Math.max(0,destStart(L)),mu=window.DEST_M,useM=mu&&Date.now()-mu.ts<20*60000;if(!useM)window.DEST_M=null;const n=Math.min(L.length-1,Math.max(0,useM?mu.i:au));window.DEST_N=n;const c=L[n],hasTh=x=>/[\u0E00-\u0E7F]/.test(x||""),air=c.i.k==="air",th=air?"สนามบินสุวรรณภูมิ":c.i.l,nm=air?"素萬那普機場":c.i.n.replace(/（[^）]*）/g,""),nxs=au;
  const lab=x=>x?x.i.n.replace(/（[^）]*）/g,"").replace(/^[^：]*：/,"").slice(0,16):"";
  return `<div class="dest-panel"><div class="dest-top"><button type="button" data-dstep="-1" aria-label="上一個地點"${n===0?" disabled":""}>‹</button><div class="dest-mid"><small>${c.d.date.slice(5).replace("-","/")}${c.i.t?"　"+c.i.t.replace(/約 /,""):""}${n===nxs?'<b class="nowtag">下一站</b>':""}</small><b>${nm}</b></div><button type="button" data-dstep="1" aria-label="下一個地點"${n===L.length-1?" disabled":""}>›</button></div>${n!==au?`<button type="button" class="dest-back" data-dstep="auto">↺ 回到目前行程的下一站</button>`:""}${hasTh(th)?`<div class="th-line big" lang="th">ไป ${th}</div>`:`<div class="th-line en">${th}</div><div class="ro">只有英文名稱：請直接給司機看地圖或 Grab 畫面</div>`}<div class="dest-nav"><span>${n>0?"上一站："+lab(L[n-1]):""}</span><span>${n<L.length-1?"下一站："+lab(L[n+1]):""}</span></div></div>`}
-const SCAM_HTML=`<section class="cheat-card scam"><h3><span aria-hidden="true">🛡️</span>防詐騙注意事項</h3><ul class="cn">
+const SCAM_HTML=`<section class="cheat-card scam"><h3><span aria-hidden="true">${TI("shield")}</span>防詐騙注意事項</h3><ul class="cn">
 <li><b>計程車：</b>上車先說 ขอเปิดมิเตอร์ 請開跳表；司機不肯就下車，或直接用 Grab（先看到價格與車牌）。</li>
 <li><b>「景點今天關閉」：</b>路人或嘟嘟車說大皇宮、寺廟今天休息，要帶你去別處——多半是詐騙。請看現場公告或官方資訊。</li>
 <li><b>低價包車／導覽：</b>極低價的嘟嘟車一日遊常會繞進珠寶店、訂製西裝店、旅行社；不想去就明確說 ไม่ไปร้านขายของ。</li>
@@ -906,7 +966,7 @@ const SCAM_HTML=`<section class="cheat-card scam"><h3><span aria-hidden="true">�
 <li><b>緊急電話：</b>旅遊警察 1155（可中英語）；一般報警 191；救護車 1669。</li>
 </ul></section>`;
 function cheatHTML(){
- const IC2={"辣度":"🌶️","甜度與飲料":"🧋","點餐與結帳":"🍽️","信用卡與付款":"💳","飯店與行李":"🧳","防詐騙與殺價":"🙅","計程車・嘟嘟車":"🚕","按摩｜預約與種類":"💆","按摩｜力道與溝通":"💆"};
+ const IC2={"辣度":TI("chili"),"甜度與飲料":TI("cup"),"點餐與結帳":TI("food"),"信用卡與付款":TI("pay"),"飯店與行李":TI("bag"),"防詐騙與殺價":TI("shield"),"計程車・嘟嘟車":TI("taxi"),"按摩｜預約與種類":TI("massage"),"按摩｜力道與溝通":TI("massage")};
  const OUT=[];const G=(t,rows,pre)=>(OUT.push([t,`<section class="cheat-card"><h3><span aria-hidden="true">${IC2[t]||""}</span>${t}</h3>${pre?`<div id="destPanel">${pre}</div>`:""}<ul>${rows.map(r=>`<li><span class="zh">${r[0]}</span><span class="th-line" lang="th">${r[1]}</span><span class="ro" lang="en">${r[2]}</span></li>`).join("")}</ul></section>`]),"");
  const _x=
  G("計程車・嘟嘟車",[["請開跳表","ขอเปิดมิเตอร์","kho poet mi-ter"],["我要去這個地址（給司機看手機）","ไปที่อยู่นี้","pai thi yoo nee"],["請直接去，不要繞路","ไปตรงๆ ไม่ต้องแวะที่อื่น","pai trong trong, mai tong wae thi uen"],["請走高速公路","ขอขึ้นทางด่วน","kho kheun thang-duan"],["多少錢（嘟嘟車先問價）","ไปที่นี่เท่าไหร่","pai thi-nee tao-rai"],["請在這裡停車","จอดตรงนี้","jot trong-nee"],["請等我一下","รอสักครู่","ro sak khru"],["請找零錢","ขอทอนเงินด้วย","kho thon ngern duay"],["去素萬那普機場","ไปสนามบินสุวรรณภูมิ","pai sa-nam-bin su-wan-na-phum"]],destPanel())+
@@ -918,7 +978,16 @@ function cheatHTML(){
  G("防詐騙與殺價",[["我不去購物店","ไม่ไปร้านขายของ","mai pai ran khai khong"],["不用了，謝謝","ไม่เอา ขอบคุณ","mai ao, khop khun"],["請先告訴我價錢","ขอทราบราคาก่อน","kho sap raa-kha kon"],["太貴了，可以便宜一點嗎","แพงไป ลดหน่อยได้ไหม","paeng pai, lot noi dai mai"],["我自己去就可以","ฉันไปเองได้","chan pai eng dai"],["請不要碰我","อย่าจับ","yaa jap"],["請叫警察","ช่วยเรียกตำรวจ","chuay riak tam-ruat"]])+
  G("按摩｜預約與種類",[["我有預約","ฉันมีนัดจองไว้","chan mee nat jong wai"],["我們三位","สามคน","saam khon"],["我想要泰式按摩","ขอนวดแผนไทย","kho nuat phaen thai"],["我想要腳底按摩","ขอนวดเท้า","kho nuat thao"],["我想要精油按摩","ขอนวดน้ำมัน","kho nuat nam-man"],["我想要肩頸按摩","ขอนวดคอ บ่า ไหล่","kho nuat kho, baa, lai"],["60 分鐘","หนึ่งชั่วโมง","neung chua-mong"],["90 分鐘","หนึ่งชั่วโมงครึ่ง","neung chua-mong khrueng"],["120 分鐘","สองชั่วโมง","song chua-mong"],["多少錢","ราคาเท่าไหร่","raa-kha tao-rai"],["有空位嗎（現在）","ตอนนี้มีคิวว่างไหม","ton-nee mee khiu wang mai"]])+
  G("按摩｜力道與溝通",[["輕一點","เบาๆ หน่อย","bao bao noi"],["再重一點","หนักอีกหน่อย","nak ik noi"],["這樣剛好","กำลังดี","gam-lang dee"],["會痛","เจ็บ","jep"],["這裡會痛","ตรงนี้เจ็บ","trong-nee jep"],["請按這裡","นวดตรงนี้","nuat trong-nee"],["這裡不要按","ไม่ต้องนวดตรงนี้","mai tong nuat trong-nee"],["我這裡有受傷","ตรงนี้ฉันบาดเจ็บ","trong-nee chan baat-jep"],["冷氣太冷","หนาวไป","nao pai"],["有點熱","ร้อนไป","ron pai"],["請問洗手間在哪裡","ห้องน้ำอยู่ที่ไหน","hong-nam yoo thi-nai"],["很舒服，謝謝","สบายมาก ขอบคุณ","sa-baai mak, khop khun"]]);
- const TABS=[["taxi","🚕","交通",["計程車・嘟嘟車"]],["pay","💳","付款",["信用卡與付款"]],["hotel","🧳","飯店",["飯店與行李"]],["spa","💆","按摩",["按摩｜預約與種類","按摩｜力道與溝通"]],["eat","🍽️","點餐",["點餐與結帳","辣度","甜度與飲料"]],["scam","🙅","防詐話術",["防詐騙與殺價"]]];
+ G("身體不適｜怎麼說",[["請問藥局在哪裡","ร้านขายยาอยู่ที่ไหน","ran khai yaa yoo thi-nai"],["我肚子痛","ฉันปวดท้อง","chan puat thong"],["我拉肚子","ฉันท้องเสีย","chan thong-sia"],["我想吐／我吐了","ฉันคลื่นไส้ / ฉันอาเจียน","chan khluen-sai / chan a-jian"],["我發燒","ฉันมีไข้","chan mee khai"],["我頭痛","ฉันปวดหัว","chan puat hua"],["我喉嚨痛","ฉันเจ็บคอ","chan jep kho"],["我感冒了","ฉันเป็นหวัด","chan pen wat"],["我會暈車","ฉันเมารถ","chan mao rot"],["我過敏","ฉันแพ้","chan phae"],["我被蚊子咬，很癢","ยุงกัด คันมาก","yung gat, khan mak"],["我胃酸、燒心","ฉันกรดไหลย้อน","chan krot lai yon"],["請給我止瀉藥","ขอยาแก้ท้องเสีย","kho yaa kae thong-sia"],["請給我退燒藥","ขอยาลดไข้","kho yaa lot khai"],["請給我止痛藥","ขอยาแก้ปวด","kho yaa kae puat"],["請給我胃藥（制酸）","ขอยาลดกรด","kho yaa lot krot"],["請給我抗過敏藥","ขอยาแก้แพ้","kho yaa kae phae"],["請給我暈車藥","ขอยาแก้เมารถ","kho yaa kae mao rot"],["請給我電解質粉","ขอผงเกลือแร่","kho phong kluea-rae"],["請給我活性碳","ขอผงถ่าน","kho phong than"],["我對藥物過敏","ฉันแพ้ยา","chan phae yaa"],["一天吃幾次","วันละกี่ครั้ง","wan la gi khrang"],["飯前還是飯後吃","ก่อนอาหารหรือหลังอาหาร","kon aa-han rue lang aa-han"],["我需要看醫生","ฉันต้องการพบแพทย์","chan tong-kan phop phaet"],["請叫救護車","ช่วยเรียกรถพยาบาลด้วย","chuay riak rot pha-ya-baan duay"]]);
+ OUT.push(["身體不適｜買什麼",`<section class="cheat-card"><h3>${TI("pill")}身體不適｜買什麼、去哪買</h3><ul class="cn">
+<li><b>7-Eleven 買得到：</b>普拿疼類退燒止痛（paracetamol 500，如 Sara、Tylenol、Akamol）、活性碳膠囊（腹瀉）、電解質飲／粉（Pocari Sweat、Sponsor）、暈車藥 NAVAMED、喉糖 Strepsils、防蚊用品、OK 繃與生理食鹽水。</li>
+<li><b>要去藥局（ร้านขายยา）：</b>處方藥、抗生素、較強的止痛藥，都不在 7-Eleven。觀光區藥局的藥師多半會英文；Boots、Watsons 是連鎖店。</li>
+<li><b>找不到的：</b>Pepto-Bismol 之類的西方品牌 7-Eleven 通常沒有；制酸、止瀉請直接問藥局。</li>
+<li><b>跟藥師說：</b>年齡、過敏史、現在服用的藥，以及症狀開始多久；先看藥盒上的英文說明再購買。</li>
+<li><b>該就醫的情況：</b>高燒不退、血便、一直嘔吐喝不下水、明顯脫水或症狀拖超過兩三天，就去醫院，不要硬撐；記得留收據申請旅平險。</li>
+<li class="sub">這是一般旅遊常見的做法，不是醫療建議；藥品用量以藥師和藥盒說明為準，網站不提供劑量。資料：The Thaiger 2025 年 3 月 7-Eleven 藥品整理、Thailand Magazine 旅遊健康指南。</li>
+</ul></section>`]);
+ const TABS=[["taxi",TI("taxi"),"交通",["計程車・嘟嘟車"]],["pay",TI("pay"),"付款",["信用卡與付款"]],["hotel",TI("bag"),"飯店",["飯店與行李"]],["spa",TI("massage"),"按摩",["按摩｜預約與種類","按摩｜力道與溝通"]],["eat",TI("food"),"點餐",["點餐與結帳","辣度","甜度與飲料"]],["med",TI("pill"),"藥局",["身體不適｜怎麼說","身體不適｜買什麼"]],["scam",TI("shield"),"防詐話術",["防詐騙與殺價"]]];
  const cs=window.CHEAT_SUB||"taxi";
  return `<p class="sub">給店員看或照著唸；點 ▶ 可聽發音，直接點泰文可複製。</p><div class="subtabs" role="tablist">${TABS.map(t=>`<button type="button" role="tab" class="${cs===t[0]?"on":""}" data-csub="${t[0]}" aria-selected="${cs===t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join("")}</div>${TABS.map(t=>`<div data-cpane="${t[0]}"${cs===t[0]?"":" hidden"}>${t[3].map(n=>(OUT.find(o=>o[0]===n)||[0,""])[1]).join("")}</div>`).join("")}`;
 
@@ -964,7 +1033,7 @@ const DISH_GUIDE=[
 ["泰奶刨冰","ปังชา","Pang Cha (Thai tea shaved ice)","以泰式奶茶冰與配料組成的刨冰甜點，份量大，適合三人分食。",0]]]
 ];
 function dishWhere(th){const days=[];const names=[];(th||"").split(" / ").forEach(t=>{Object.entries(FOOD).forEach(([k,f])=>{if(String(f.dishThai||"").split(/\s*\/\s*/).includes(t.trim())){Object.keys(MEALS).forEach(dn=>{if(MEALS[dn].some(m=>m[1].includes(k)))names.push(`Day ${dn} ${f.n.replace(/（.*?）/g,"")}`)})}})});return [...new Set(names)]}
-function dishGuideHTML(){return `<p class="sub">這趟行程可能吃到的泰國菜；辣度為一般做法的參考，可在點餐時要求調整。點 ▶ 聽泰文發音。</p>`+DISH_GUIDE.map(g=>`<h3 class="meal-h">${g[0]}</h3>`+g[1].map(d=>{const w=dishWhere(d[1]);return `<div class="card dish-card"><h3>${d[0]}　<span class="sub">${d[2]}</span></h3><div class="dish-th-row" lang="th">${d[1]}</div><p>${d[3]}</p><p class="sub">辣度：${d[4]?"🌶".repeat(d[4]):"不辣"}${w.length?"｜出現在（含備案）："+w.join("、"):""}</p></div>`}).join("")).join("")}
+function dishGuideHTML(){return `<p class="sub">這趟行程可能吃到的泰國菜；辣度為一般做法的參考，可在點餐時要求調整。點 ▶ 聽泰文發音。</p>`+DISH_GUIDE.map(g=>`<h3 class="meal-h">${g[0]}</h3>`+g[1].map(d=>{const w=dishWhere(d[1]);return `<div class="card dish-card"><h3>${d[0]}　<span class="sub">${d[2]}</span></h3><div class="dish-th-row" lang="th">${d[1]}</div><p>${d[3]}</p><p class="sub dish-line">辣度：${d[4]?TI("chili").repeat(d[4]):"不辣"}</p>${w.length?`<p class="sub dish-line">出現在（含備案）：${w.join("、")}</p>`:""}</div>`}).join("")).join("")}
 
 const V={
 home(){const r=nextRes();
@@ -981,7 +1050,7 @@ home(){const r=nextRes();
  <div class="card"><h3>這趟行程提醒</h3>${row("日期","2027/4/14–4/18｜3 人同行")}${row("住宿","Sib Kao Hotel｜Asok／Sukhumvit 19")}${row("餐廳訂位","Somsak Pu Ob 出發前確認營業與候位；The Local 建議先訂位；Thipsamai 不接受訂位")}${row("4/18 分流","CI832 桃園航班與 CI840 高雄航班出發時間不同；4/18 行程會依時間顯示，但請依自己的機票選擇桃園或高雄分流，不要照另一組的安排")}</div>`},
 overview(){const ot=window.OV_TAB==="cheat"?"cheat":"map";return `${H("地圖與小抄")}<div class="ftabs ov-tabs" role="tablist">${[["map","互動地圖"],["cheat","泰文小抄"]].map(t=>`<button type="button" role="tab" class="${ot===t[0]?"on":""}" data-otab="${t[0]}" aria-selected="${ot===t[0]}">${t[1]}</button>`).join("")}</div><div data-opane="map"${ot==="map"?"":" hidden"}>${mapOverview()}</div><div data-opane="cheat"${ot==="cheat"?"":" hidden"}>${cheatHTML()}</div>
  `},
-daily(n){const d=DAYS[n-1]||DAYS[0];return `${H("每日行程")}${chips("daily",d.n)}<h2>Day ${d.n}　${d.title}</h2>${festivalBadge(d.date)}${d.special?`<section class="card daily-alert"><h3>✦ 今日特別注意</h3><ul>${d.special.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:""}<div class="weather" id="weather-${d.n}" data-weather="${d.date}"><strong>曼谷天氣</strong><div class="wx-main">☀️ 4 月季節預估｜約 26–35°C</div><div class="wx-meta">逐日預報尚未開放時先顯示氣候參考；出發前 7–10 天再確認逐日預報。</div><button class="btn alt" type="button" data-weather-refresh="1">重新整理天氣</button></div>${d.note?`<div class="card k-sight">${d.note}</div>`:""}${d.items.map((it,i)=>card(it,"d"+d.n+"-"+i,d.date)).join("")}${d.n===2?`<section class="card optional-card"><span class="tag reserve">彈性加選・非必去</span><h3>朱拉隆功美食街／Banthat Thong</h3><p>只有在晚餐後仍有體力、時間與交通狀況允許時再去；The Local 是當晚正式晚餐；若還想去 Banthat Thong，建議只逛 30–45 分鐘、挑 1–2 樣分食。當晚按摩與 Banthat Thong 視體力二選一，兩者都不必硬排。宋干節後交通與攤商營業仍需現場確認。</p>${row("營業到幾點","Jeh O：每日約 16:30–00:00（Time Out；2027 出發前再確認）。周邊攤販與小吃多在傍晚後營業到深夜，建議 22:00 前離開、23:00 前回到飯店。店址 113 Soi Charat Mueang，Banthat Thong 旁。")}${row("推薦加吃",["Jeh O 冬蔭功媽媽麵（เจ๊โอว；มาม่าต้มยำ）","泰式蚵仔煎（หอยทอด）","泰式吐司（ขนมปังปิ้ง）","泰式奶茶（ชาไทย）"])}${row("交通","The Local → Banthat Thong 約 15–30 分鐘車程估算；尖峰／節慶塞車可能更久。若 21:00 後才離開餐廳或叫車等候久，直接回飯店。")}${row("提醒","Jeh O 常有排隊，營業日與候位方式出發前再確認；只挑 1–2 樣分食，不必把它當第二頓正餐。")}<p class="links">${ext("Banthat Thong Google Maps","https://www.google.com/maps/search/?api=1&query=Banthat+Thong+Road+Bangkok")}</p></section>`:""}`},
+daily(n){const d=DAYS[n-1]||DAYS[0];return `${H("每日行程")}${chips("daily",d.n)}<h2>Day ${d.n}　${d.title}</h2>${festivalBadge(d.date)}${d.special?`<section class="card daily-alert"><h3>✦ 今日特別注意</h3><ul>${d.special.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:""}<div class="weather" id="weather-${d.n}" data-weather="${d.date}"><strong>曼谷天氣</strong><div class="wx-main">${TI("sun")} 4 月季節預估｜約 26–35°C</div><div class="wx-meta">逐日預報尚未開放時先顯示氣候參考；出發前 7–10 天再確認逐日預報。</div><button class="btn alt" type="button" data-weather-refresh="1">重新整理天氣</button></div>${d.note?`<div class="card k-sight">${d.note}</div>`:""}${d.items.map((it,i)=>card(it,"d"+d.n+"-"+i,d.date)).join("")}${d.n===2?`<section class="card optional-card"><span class="tag reserve">彈性加選・非必去</span><h3>朱拉隆功美食街／Banthat Thong</h3><p>只有在晚餐後仍有體力、時間與交通狀況允許時再去；The Local 是當晚正式晚餐；若還想去 Banthat Thong，建議只逛 30–45 分鐘、挑 1–2 樣分食。當晚按摩與 Banthat Thong 視體力二選一，兩者都不必硬排。宋干節後交通與攤商營業仍需現場確認。</p>${row("營業到幾點","Jeh O：每日約 16:30–00:00（Time Out；2027 出發前再確認）。周邊攤販與小吃多在傍晚後營業到深夜，建議 22:00 前離開、23:00 前回到飯店。店址 113 Soi Charat Mueang，Banthat Thong 旁。")}${row("推薦加吃",["Jeh O 冬蔭功媽媽麵（เจ๊โอว；มาม่าต้มยำ）","泰式蚵仔煎（หอยทอด）","泰式吐司（ขนมปังปิ้ง）","泰式奶茶（ชาไทย）"])}${row("交通","The Local → Banthat Thong 約 15–30 分鐘車程估算；尖峰／節慶塞車可能更久。若 21:00 後才離開餐廳或叫車等候久，直接回飯店。")}${row("提醒","Jeh O 常有排隊，營業日與候位方式出發前再確認；只挑 1–2 樣分食，不必把它當第二頓正餐。")}<p class="links">${ext("Banthat Thong Google Maps","https://www.google.com/maps/search/?api=1&query=Banthat+Thong+Road+Bangkok")}</p></section>`:""}`},
 food(n){if(n===0){
  const tab=window.FOOD_TAB||"list",seen=new Set();
  const dayBlocks=DAYS.map(d=>{const g=(MEALS[d.n]||[]).map(m=>{let out="",hb=false;m[1].forEach((k,i)=>{if(!FOOD[k]||seen.has(k))return;seen.add(k);if(i>=1&&!hb){hb=true;out+='<h4 class="meal-h">備選</h4>'}out+=foodCard(k,i)});return out?`<h3 class="meal-h">${m[0]}</h3>`+out:""}).join("");return g?`<h2>Day ${d.n}｜4/${d.date.slice(8)}（週${d.wd}）</h2>${g}`:""}).join("");
@@ -998,15 +1067,15 @@ book(){const part=(type,done)=>allReservations().filter(r=>(!type||r.type===type
 list(){const all=Object.entries(CHECK).flatMap(([c,a])=>a.map((x,i)=>c+i)),custom=S.customChecks||[],total=all.length+custom.length,n=all.filter(k=>S.chk[k]).length+custom.filter((x,i)=>(S.customChecksDone||{})[i]).length,p=Math.round(n/Math.max(1,total)*100);
  return `${H("行前清單")}<div class="card"><b>完成 ${n}／${total}（${p}%）</b><div class="bar"><i style="width:${p}%"></i></div></div>${Object.entries(CHECK).map(([c,a])=>`<div class="card"><h3>${c}</h3>${a.map((x,i)=>`<label class="check ${S.chk[c+i]?"done":""}"><input type="checkbox" data-chk="${c+i}"${S.chk[c+i]?" checked":""}><span>${x}</span></label>`).join("")}${c==="泰國入境"?`<p class="links">${ext("TDAC 官方網站","https://tdac.immigration.go.th/arrival-card/")}</p><p class="sub">只用官方網站，不付代辦費。每位旅客都要有自己的紀錄。政策以出發前官方公告為準。</p>`:""}</div>`).join("")}<div class="card"><h3>自訂行前待辦</h3>${(S.customChecks||[]).map((x,i)=>`<label class="check ${(S.customChecksDone||{})[i]?"done":""}"><input type="checkbox" data-custom-check="${i}"${(S.customChecksDone||{})[i]?" checked":""}><span>${esc(x)}</span><button class="btn alt" type="button" data-custom-check-del="${i}">刪除</button></label>`).join("")}<form id="checkAdd"><input name="item" required maxlength="100" placeholder="新增自己的行前事項"><button class="btn" type="submit">新增待辦</button></form></div>`},
 budget(){const C=["機票","住宿","餐飲","交通","景點及體驗","購物","按摩","其他"],rate=+S.rate||0,twd=e=>e.cur==="THB"?(rate>0?e.amt*rate:null):e.amt,converted=S.exp.filter(e=>twd(e)!==null),tot=converted.reduce((a,e)=>a+twd(e),0),fmt=x=>Math.round(x).toLocaleString("en-US");
- const est=[{n:"住宿（4 晚）",lo:4000,hi:4000,note:"每人每晚 NT$1,000 × 4 晚",icon:"🏨"},{n:"餐飲與咖啡／小吃",lo:2800,hi:4200,note:"早餐、午晚餐、咖啡與市場小吃",icon:"🍜"},{n:"市區交通與機場接駁",lo:900,hi:1600,note:"3 人共乘 Grab／計程車，搭配 BTS、MRT",icon:"🚕"},{n:"景點門票與小體驗",lo:900,hi:1300,note:"大皇宮、臥佛寺、鄭王廟及水上市場體驗",icon:"🎟️"},{n:"泰服與攝影",lo:1200,hi:2500,note:"SANGARUN 方案尚未確認，先抓預算區間",icon:"👘"},{n:"按摩",lo:700,hi:1100,note:"依 1 次按摩估算，療程與店家價格待確認",icon:"💆"},{n:"零星支出／緩衝",lo:500,hi:1000,note:"飲水、寄物、小費與臨時交通",icon:"🧾"}];
+ const est=[{n:"住宿（4 晚）",lo:4000,hi:4000,note:"每人每晚 NT$1,000 × 4 晚",icon:TI("hotel")},{n:"餐飲與咖啡／小吃",lo:2800,hi:4200,note:"早餐、午晚餐、咖啡與市場小吃",icon:TI("food")},{n:"市區交通與機場接駁",lo:900,hi:1600,note:"3 人共乘 Grab／計程車，搭配 BTS、MRT",icon:TI("taxi")},{n:"景點門票與小體驗",lo:900,hi:1300,note:"大皇宮、臥佛寺、鄭王廟及水上市場體驗",icon:TI("ticket")},{n:"泰服與攝影",lo:1200,hi:2500,note:"SANGARUN 方案尚未確認，先抓預算區間",icon:TI("dress")},{n:"按摩",lo:700,hi:1100,note:"依 1 次按摩估算，療程與店家價格待確認",icon:TI("massage")},{n:"零星支出／緩衝",lo:500,hi:1000,note:"飲水、寄物、小費與臨時交通",icon:TI("receipt")}];
  const low=est.reduce((a,x)=>a+x.lo,0),high=est.reduce((a,x)=>a+x.hi,0),mid=Math.ceil(((low+high)/2)/500)*500;
  return `${H("旅遊預算")}<section class="budget-hero"><div class="budget-eyebrow">BANGKOK · 2027.04.14—04.18</div><div class="budget-kicker">每人預估旅費</div><div class="budget-range">NT$ ${fmt(low)}<i>—</i>${fmt(high)}</div><div class="budget-target"><span>建議先準備</span><b>NT$ ${fmt(mid)}／人</b></div><div class="budget-group-total">3 人同行預估合計　<strong>NT$ ${fmt(low*3)}–${fmt(high*3)}</strong></div><p>不含機票、購物、旅平險與網路費。實際金額依匯率、餐點選擇、交通分攤及泰服方案調整。</p></section>
- <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">🧾</span><div><h3>每人預算明細</h3><div class="sub">依目前行程估算，金額皆為新台幣</div></div></div><div class="budget-est-list">${est.map(x=>`<div class="budget-est"><span class="budget-est-icon">${x.icon}</span><div class="budget-est-info"><b>${x.n}</b><small>${x.note}</small></div><strong>NT$ ${fmt(x.lo)}${x.lo!==x.hi?`–${fmt(x.hi)}`:""}</strong></div>`).join("")}</div><div class="budget-est-foot"><span>預估總額</span><b>NT$ ${fmt(low)}–${fmt(high)}／人</b></div></section>
- <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">💱</span><div><h3>泰銖現金準備</h3><div class="sub">先換基本額度，抵達後再視需求補換</div></div></div><div class="budget-cash-grid"><div><small>建議每人</small><b>฿5,000–6,000</b></div><div><small>3 人合計</small><b>฿15,000–18,000</b></div></div><p>建議先換每人 ฿5,000（3 人 ฿15,000），以 ฿20、฿50、฿100、฿500 小鈔為主；不必一次換太多。</p><div class="budget-note-list"><div><b>現金優先</b><span>Pier 21 儲值卡、路邊小吃、市集、船票、部分計程車／小店、小費與臨時支出</span></div><div><b>Apple Pay／信用卡</b><span>商場、飯店、百貨、較大型餐廳與連鎖店；結帳前先確認可否感應及刷外國卡</span></div><div><b>交通提醒</b><span>MRT 實體感應卡資訊較明確；手機 Apple Pay 閘門支援未確認。BTS 準備 Rabbit 或單程票</span></div><div><b>入境財力證明</b><span>泰國觀光免簽可能要求 ฿20,000／人或 ฿40,000／家庭；3 位非同一家庭同行建議按每人標準準備，合計 ฿60,000 等值。這是入境財力證明，不是日常花費預算，出發前依官方最新規定複核</span></div></div></section>
- <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">📌</span><div><h3>估算範圍與備註</h3><div class="sub">預算計算基準</div></div></div><div class="budget-note-list"><div><b>住宿</b><span>NT$1,000／人／晚 × 4 晚（4/14–4/17）＝ NT$4,000／人</span></div><div><b>不含項目</b><span>機票、購物、旅平險、eSIM／網路費，依實際訂單另加</span></div><div><b>門票基礎</b><span>大皇宮與臥佛寺依目前公開票價資料估算；2027 價格出發前再確認</span></div><div><b>待報價</b><span>SANGARUN 泰服攝影、按摩療程、運河船班尚未取得 2027 最終價格</span></div></div></section>
- <section class="card budget-section budget-tracker"><div class="budget-heading"><span class="budget-icon">📒</span><div><h3>已記錄支出</h3><div class="sub">泰銖項目設定匯率後才會納入新台幣換算</div></div></div><div class="budget-spent">NT$ ${fmt(tot)}</div><div class="budget-average">平均每人 NT$ ${fmt(tot/3)} <span>／目前已換算支出，同行 3 人</span></div><div class="budget-rate"><div class="budget-rate-title">匯率設定</div><div class="form"><label>1 泰銖 = 台幣<input id="rate" type="number" step="0.001" inputmode="decimal" value="${rate>0?esc(rate):''}" placeholder="請輸入實際匯率" min="0"></label><label>匯率更新日期<input id="rd" type="date" value="${esc(S.rateDate)}"></label></div><p class="sub">${rate>0?(S.rateDate?"手動匯率，更新於 "+esc(S.rateDate):"已設定匯率；建議填入刷卡或換匯實際匯率及日期。"):"尚未設定匯率。泰銖支出暫不換算，輸入匯率後才會納入新台幣統計。"}</p></div></section>
- <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">📊</span><div><h3>各類別支出統計</h3><div class="sub">僅統計已能換算的支出；泰銖項目需先設定匯率</div></div></div><div class="budget-category-list">${C.map(c=>{const v=S.exp.filter(e=>e.cat===c&&twd(e)!==null).reduce((a,e)=>a+twd(e),0);return `<div><span>${c}</span><b>NT$ ${fmt(v)}</b></div>`}).join("")}</div></section>
- <form class="card budget-section" id="add"><div class="budget-heading"><span class="budget-icon">➕</span><div><h3>新增一筆支出</h3><div class="sub">輸入後會自動更新上方統計</div></div></div><div class="form"><label>類別<select name="cat">${C.map(c=>`<option>${c}</option>`).join("")}</select></label><label>幣別<select name="cur"><option>THB</option><option>TWD</option></select></label><label class="full">項目名稱<input name="name" required placeholder="例如：晚餐、Grab 車資"></label><label class="full">金額<input name="amt" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="輸入實際支付金額"></label></div><button class="btn" type="submit">＋ 加入支出</button></form>
+ <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">${TI("receipt")}</span><div><h3>每人預算明細</h3><div class="sub">依目前行程估算，金額皆為新台幣</div></div></div><div class="budget-est-list">${est.map(x=>`<div class="budget-est"><span class="budget-est-icon">${x.icon}</span><div class="budget-est-info"><b>${x.n}</b><small>${x.note}</small></div><strong>NT$ ${fmt(x.lo)}${x.lo!==x.hi?`–${fmt(x.hi)}`:""}</strong></div>`).join("")}</div><div class="budget-est-foot"><span>預估總額</span><b>NT$ ${fmt(low)}–${fmt(high)}／人</b></div></section>
+ <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">${TI("coin")}</span><div><h3>泰銖現金準備</h3><div class="sub">先換基本額度，抵達後再視需求補換</div></div></div><div class="budget-cash-grid"><div><small>建議每人</small><b>฿5,000–6,000</b></div><div><small>3 人合計</small><b>฿15,000–18,000</b></div></div><p>建議先換每人 ฿5,000（3 人 ฿15,000），以 ฿20、฿50、฿100、฿500 小鈔為主；不必一次換太多。</p><div class="budget-note-list"><div><b>現金優先</b><span>Pier 21 儲值卡、路邊小吃、市集、船票、部分計程車／小店、小費與臨時支出</span></div><div><b>Apple Pay／信用卡</b><span>商場、飯店、百貨、較大型餐廳與連鎖店；結帳前先確認可否感應及刷外國卡</span></div><div><b>交通提醒</b><span>MRT 實體感應卡資訊較明確；手機 Apple Pay 閘門支援未確認。BTS 準備 Rabbit 或單程票</span></div><div><b>入境財力證明</b><span>泰國觀光免簽可能要求 ฿20,000／人或 ฿40,000／家庭；3 位非同一家庭同行建議按每人標準準備，合計 ฿60,000 等值。這是入境財力證明，不是日常花費預算，出發前依官方最新規定複核</span></div></div></section>
+ <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">${TI("pin")}</span><div><h3>估算範圍與備註</h3><div class="sub">預算計算基準</div></div></div><div class="budget-note-list"><div><b>住宿</b><span>NT$1,000／人／晚 × 4 晚（4/14–4/17）＝ NT$4,000／人</span></div><div><b>不含項目</b><span>機票、購物、旅平險、eSIM／網路費，依實際訂單另加</span></div><div><b>門票基礎</b><span>大皇宮與臥佛寺依目前公開票價資料估算；2027 價格出發前再確認</span></div><div><b>待報價</b><span>SANGARUN 泰服攝影、按摩療程、運河船班尚未取得 2027 最終價格</span></div></div></section>
+ <section class="card budget-section budget-tracker"><div class="budget-heading"><span class="budget-icon">${TI("note")}</span><div><h3>已記錄支出</h3><div class="sub">泰銖項目設定匯率後才會納入新台幣換算</div></div></div><div class="budget-spent">NT$ ${fmt(tot)}</div><div class="budget-average">平均每人 NT$ ${fmt(tot/3)} <span>／目前已換算支出，同行 3 人</span></div><div class="budget-rate"><div class="budget-rate-title">匯率設定</div><div class="form"><label>1 泰銖 = 台幣<input id="rate" type="number" step="0.001" inputmode="decimal" value="${rate>0?esc(rate):''}" placeholder="請輸入實際匯率" min="0"></label><label>匯率更新日期<input id="rd" type="date" value="${esc(S.rateDate)}"></label></div><p class="sub">${rate>0?(S.rateDate?"手動匯率，更新於 "+esc(S.rateDate):"已設定匯率；建議填入刷卡或換匯實際匯率及日期。"):"尚未設定匯率。泰銖支出暫不換算，輸入匯率後才會納入新台幣統計。"}</p></div></section>
+ <section class="card budget-section"><div class="budget-heading"><span class="budget-icon">${TI("chart")}</span><div><h3>各類別支出統計</h3><div class="sub">僅統計已能換算的支出；泰銖項目需先設定匯率</div></div></div><div class="budget-category-list">${C.map(c=>{const v=S.exp.filter(e=>e.cat===c&&twd(e)!==null).reduce((a,e)=>a+twd(e),0);return `<div><span>${c}</span><b>NT$ ${fmt(v)}</b></div>`}).join("")}</div></section>
+ <form class="card budget-section" id="add"><div class="budget-heading"><span class="budget-icon">${TI("plus")}</span><div><h3>新增一筆支出</h3><div class="sub">輸入後會自動更新上方統計</div></div></div><div class="form"><label>類別<select name="cat">${C.map(c=>`<option>${c}</option>`).join("")}</select></label><label>幣別<select name="cur"><option>THB</option><option>TWD</option></select></label><label class="full">項目名稱<input name="name" required placeholder="例如：晚餐、Grab 車資"></label><label class="full">金額<input name="amt" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="輸入實際支付金額"></label></div><button class="btn" type="submit">＋ 加入支出</button></form>
  ${S.exp.length?`<section class="budget-records"><h3>支出紀錄（${S.exp.length}）</h3>${S.exp.map((e,i)=>`<div class="budget-record"><div><b>${esc(e.name)}</b><small>${esc(e.cat)} · ${esc(e.cur)} ${esc(e.amt)}</small></div><strong>${e.cur==="THB"?(rate>0?`約 NT$ ${fmt(twd(e))}`:"匯率未設定"):`NT$ ${fmt(e.amt)}`}</strong><button class="btn alt" type="button" data-del="${i}">刪除</button></div>`).join("")}</section>`:`<div class="budget-empty">目前還沒有支出紀錄。完成付款後，可以從「新增一筆支出」開始記帳。</div>`}`},
 stay(){return `${H("住宿資訊")}<div class="card k-hotel"><h3>Sib Kao Hotel</h3><p lang="en">19/27-28 Sukhumvit Soi 19, Bangkok 10110, Thailand</p>${row("入住／退房","入住 14:00 起｜退房 12:00 前（請以訂房確認信為準）")}${row("位置","Asok／Sukhumvit 19，步行可到 BTS Asok、MRT Sukhumvit")}${row("早餐","目前行程資料：訂房預設不含早餐")}${row("行李","抵達太早可先詢問櫃台是否能寄放行李")}${row("飯店聯絡",ext("訂房／聯絡頁面","https://hotels.cloudbeds.com/reservation/LCLlYQ"))}${nav(HOTELQ,"Sib Kao Hotel Sukhumvit 19, Bangkok")}</div>`},
 info(k){if(k==="prep")return `${H("行前須知")}<p class="sub">出發前要準備、確認與注意的事項；交通搭乘方式及旅途中會用到的泰文請看「交通旅遊 Tips」。</p>
@@ -1021,35 +1090,36 @@ info(k){if(k==="prep")return `${H("行前須知")}<p class="sub">出發前要準
  <section class="card"><h3>宋干節潑水安全</h3>${list(["4/14–15 仍在宋干節節慶期間，活動場地、封路與交通管制以主辦單位及警方公告為準。","手機、護照與現金分開防水收納；防水袋不代表可以長時間浸水。","穿防滑鞋，不使用高壓水槍、不向不想參與的人潑水；濕滑路面慢行。","人潮密集時背包前背，事先約定同行者集合點；遇到不安全狀況先離開人群。","避免酒後騎車及在濕滑路面奔跑；不想參與水戰時優先留在室內或改搭大眾運輸。"])}</section>
  ${SCAM_HTML}
  <section class="card"><h3>健康、財物與法規提醒</h3>${list(["中午炎熱時安排室內休息並定時補水；飲食選現做、熱食及人流較多的攤位。","市場、小吃攤與部分老店可能只收現金，準備小額泰銖；付款方式可參考交通旅遊 Tips。","泰國禁止電子煙及相關產品，不要攜帶入境。","避開陌生人主動搭訕換匯、帶路或推銷的情況；護照不要交給陌生人保管。","出發前重新確認外交部旅遊警示與泰國官方公告；警示可能變動。"])}<p class="links">${ext("外交部泰國最新旅遊警示","https://www.boca.gov.tw/sp-trwa-content-3156-785f7-1.html")}　${ext("泰國政府電子煙禁令","https://thailand.go.th/public/useful-information-detail/009_130?hl=en")}</p></section>`;
- if(k==="tips")return `${H("交通旅遊 Tips")}<p class="sub">這一頁專門整理旅途中如何移動、搭車、付款，以及可以直接拿給當地人看的常用泰文。入境、行李與潑水安全請看「行前須知」。</p>
+ if(k==="tips")return `${H("交通旅遊 Tips")}<p class="sub">這一頁專門整理旅途中如何移動、搭車、付款，以及可以直接拿給當地人看的常用泰文。入境、行李與潑水安全請看「行前須知」。</p><div class="card"><h3>${TI("pill")}肚子不舒服怎麼辦</h3><p class="sub">症狀怎麼說、7-Eleven 與藥局分別買什麼，整理在小抄的「藥局」分頁。</p><a class="btn" href="#overview" data-gocheat="med">打開藥局小抄</a></div>
  <div class="card"><h3>大眾運輸｜BTS／MRT</h3>${list(["BTS 與 MRT 是不同系統，進站前確認路線、方向與終點站；兩系統通常需分開購票或刷卡。","Asok 可轉乘 BTS Asok／MRT Sukhumvit，轉乘需步行並預留排隊時間。","BTS 可準備 Rabbit Card 或購買單程票；MRT 依閘門標示使用實體感應信用卡或車票。","宋干節期間道路可能封閉或塞車，跨區移動優先考慮 MRT／BTS。","昭披耶河搭船先確認船旗、停靠碼頭與末班船時間；上下船扶好扶手，不要追船。"])}</div>
  <div class="card"><h3>Grab／計程車</h3>${list(["上車前核對車牌、車型與司機照片，確認 App 顯示車輛相符。","叫車時選好上車點，商場出口與巷弄容易塞車；必要時走到安全、好辨識的位置。","高速公路費可能另計，依 App 顯示及實際路線確認。","路邊計程車先確認跳表（meter）；司機不願跳表就換車。","三人同行可比較 Grab 共乘與 BTS／MRT 的總時間；潑水節期間多留交通緩衝。"] )}</div>
  <div class="card"><h3>付款與消費小提醒</h3>${list(["商場、飯店與大型連鎖店較可能接受信用卡或感應支付，結帳前先確認。","市場、小吃攤、船票與部分小店以泰銖現金較穩妥，準備 ฿20、฿50、฿100 小鈔。","Pier 21 美食街需先購買／儲值餐券卡，離開前可依櫃檯規則退回餘額。","付款或換匯時確認金額與找零；不要在路邊接受陌生人換匯。"] )}</div>
  <div class="card"><h3>旅遊常用泰文｜附英文發音</h3><p class="sub">每句依序呈現中文、泰文與英文發音。標註「女性」的句尾用ค่ะ（kha）；標註「男性」的句尾用ครับ（khrap）。兩者是禮貌語氣差異，不是不同意思；沒有性別標註的句子通常男女都能使用。</p>
  ${[["你好／您好","สวัสดีค่ะ / สวัสดีครับ","sa-wat-dee kha / sa-wat-dee khrap"],["謝謝","ขอบคุณค่ะ / ขอบคุณครับ","khop-khun kha / khop-khun khrap"],["不好意思／請問","ขอโทษค่ะ / ขอโทษครับ","kho-thot kha / kho-thot khrap"],["這個多少錢？","อันนี้เท่าไหร่","an-nee thao-rai?"],["太貴了","แพงไป","phaeng pai"],["可以便宜一點嗎？","ลดหน่อยได้ไหม","lot noi dai mai?"],["請帶我去這裡","ไปที่นี่ค่ะ / ไปที่นี่ครับ","pai thee-nee kha / pai thee-nee khrap"],["請在這裡停","จอดตรงนี้ค่ะ / จอดตรงนี้ครับ","jot trong-nee kha / jot trong-nee khrap"],["洗手間在哪裡？","ห้องน้ำอยู่ที่ไหน","hong-nam yoo thee-nai?"],["我不吃這個","ไม่กินอันนี้","mai kin an-nee"],["我不喝這個","ไม่ดื่มอันนี้","mai deum an-nee"],["可以刷卡嗎？","รับบัตรเครดิตไหม","rap bat kredit mai?"],["請幫我叫車","ช่วยเรียกรถให้หน่อย","chuay riak rot hai noi"],["我迷路了","ฉันหลงทาง","chan long-thang"],["請幫幫我","ช่วยด้วยค่ะ / ช่วยด้วยครับ","chuay duay kha / chuay duay khrap"]].map(x=>{const ts=x[1].split(" / "),ps=x[2].split(" / ");return `<div class="tipline"><b>${x[0]}</b>${ts.length===2?`<div class="gender-variant"><div><small>女性說法</small><span lang="th">${ts[0]}</span><small>${ps[0]}</small><button class="speak-btn" type="button" data-speak="${ts[0]}" aria-label="播放女性說法" title="播放女性說法">▶</button></div><div><small>男性說法</small><span lang="th">${ts[1]}</span><small>${ps[1]}</small><button class="speak-btn" type="button" data-speak="${ts[1]}" aria-label="播放男性說法" title="播放男性說法">▶</button></div></div>`:`<div lang="th">${x[1]}</div><small lang="en">男女皆可使用・${x[2]} <button class="speak-btn" type="button" data-speak="${x[1]}" aria-label="播放泰文發音" title="播放泰文發音">▶</button></small>`}</div>`}).join("")}</div>
  <div class="card"><h3>點餐與口味泰文</h3>${list(["不吃辣：ไม่เผ็ดเลย（mai phet loei）","一點點辣：เผ็ดนิดหน่อย（phet nit noi）","辣椒分開：ขอพริกแยกต่างหาก（kho phrik yaek tang-haak）","少糖：หวานน้อย（waan noi）","一點點甜：หวานนิดหน่อย（waan nit noi）","不甜：ไม่หวาน（mai waan）"])}</div>`;
- if(k==="seven")return `${H("泰國必買")}<p class="sub">整理自 2026 年台灣旅遊媒體與部落客清單（來源見頁尾）；價格為 Big C 等通路的參考價，供貨與價格以現場為準。標「待確認」的是我沒有查到可靠來源的資訊。</p>
-  <h2>🏆 2026 最多人推薦</h2>
-  ${BUY.map((c,ci)=>`<div class="card k-shop buy-cat"><h3>${c[0]}</h3>${c[1].map((r,ri)=>`<div class="bi"><div><b>${r[0]}</b><span>${r[1]}</span></div>${doneBtn("b-"+ci+"-"+ri,"已買")}</div>`).join("")}${c[2]?`<p class="buy-note">${c[2]}</p>`:""}</div>`).join("")}
-  <h2>🙅 先別大量買，小量試就好</h2>
-  <div class="card">${list(["Pocky／Pretz 的甜口味限定款：評價兩極，先買一包試","Bento 雞腿餅乾、番茄餅乾：多篇心得說普通","泰奶粉沖泡包：台灣也買得到，想嘗鮮再買；本行程 Day 4 會在 ChaTraMue 喝現做的","海苔捲、洋芋片：易碎，放隨身行李或最後再買","觀光區賣的羊奶片：價差大，要買就去超市看標價（乳製品入境規定見下方）"])}</div>
-  <h2>🛍️ 泰國特色品牌｜值得自己買</h2>
+ if(k==="seven"){const buyCat=ci=>{const c=BUY[ci];return `<div class="card k-shop buy-cat"><h3>${TI(["food","cup","bag"][BUY.indexOf(c)])}${c[0]}</h3>${c[1].map(r=>`<div class="bi"><div><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join("")}${c[2]?`<p class="buy-note">${c[2]}</p>`:""}</div>`};
+const yt=window.BUY_TAB||"snack";return `${H("泰國必買")}<p class="sub">整理自 2026 年台灣旅遊媒體與部落客清單（來源見頁尾）；價格為 Big C 等通路的參考價，供貨與價格以現場為準。標「待確認」的是我沒有查到可靠來源的資訊。</p><div class="subtabs" role="tablist">${[["snack",TI("food"),"零食"],["tea",TI("cup"),"茶・料理"],["care",TI("bag"),"藥妝日用"],["brand",TI("shop"),"品牌"],["seven",TI("misc"),"7-Eleven"],["where",TI("pin"),"在哪買"],["tips",TI("shield"),"提醒"]].map(t=>`<button type="button" role="tab" class="${yt===t[0]?"on":""}" data-ytab="${t[0]}" aria-selected="${yt===t[0]}">${t[1]}${t[2]}</button>`).join("")}</div><div data-ypane="snack"${yt==="snack"?"":" hidden"}>${buyCat(0)}</div><div data-ypane="tea"${yt==="tea"?"":" hidden"}>${buyCat(1)}</div><div data-ypane="care"${yt==="care"?"":" hidden"}>${buyCat(2)}</div><div data-ypane="brand"${yt==="brand"?"":" hidden"}>
   <div class="card"><h3>NaRaYa 曼谷包</h3>${row("推薦品項","化妝包、收納包、零錢包、旅行收納袋。")}${row("購買提醒","現場摸布料、拉鍊與車縫；不同系列材質與價格不同。")}</div>
   <div class="card"><h3>GENTLEWOMAN</h3>${row("推薦品項","帆布托特包、日常包款與服飾。")}${row("購買提醒","先確認尺寸、肩帶長度與實際容量。")}</div>
   <div class="card"><h3>Jim Thompson 泰絲</h3>${row("推薦品項","絲巾、小包、配件與家飾。")}${row("購買提醒","價位較高，適合挑一件有紀念性的商品。")}</div>
   <div class="card"><h3>泰國美妝：Mistine／Cathy Doll／4U2／Srichand</h3>${row("推薦品項","Mistine、Cathy Doll 彩妝；4U2 唇彩；Srichand 蜜粉。")}${row("購買提醒","留意色號、膚色適配、保存期限與封膜。想一次比價保養與彩妝，可選配 Day 3 的 TOFU。")}</div>
-  <div class="card"><h3>HARNN／THANN 香氛與 SPA 用品</h3>${row("推薦品項","香氛、沐浴、身體保養與居家香氛。")}${row("購買提醒","先試香；液體與噴霧商品注意航空行李規定。")}</div>
-  <h2>🏪 7-Eleven 推薦清單</h2>${SEVEN.map((s,si)=>`<div class="card k-food"><h3>${s[0]}</h3>${row("特色",s[1])}${row("推薦程度",s[2])}${row("口味提醒",s[3])}<div class="card-foot">${doneBtn("s-"+si,"已買")}</div></div>`).join("")}
-  <h2>📍 這趟行程的採買點</h2>
-  <div class="card">${row("Day 3 晚上｜Big C Ratchadamri","零食、茶粉、蜂蜜、藥妝與日用品一次買齊；放在 Day 3 晚上，Day 4 市集不用拎大包小包。")}${row("Day 3 晚上｜TOFU（可選）","保養、藥妝為主；逛不動就略過，改在 Big C 或機場補。")}${row("Day 4｜ChaTraMue","CentralWorld 門市買茶粉、茶包。")}${row("Day 4｜Chatuchak","手作、服飾與雜貨為主；食品類不必在這裡買。")}${row("Day 5｜BKK 機場","Blue Elephant 料理包、椰子糖、J Fruit、腰果與鳳梨酥類伴手禮（Storm 2026 機場清單）；最後補買用，價格通常比 Big C 高（一般常識，待確認）。")}${row("隨時｜7-Eleven","吐司、洋芋片、小零食，補買即可。")}</div>
-  <h2>💸 退稅（待確認）</h2>
+  <div class="card"><h3>HARNN／THANN 香氛與 SPA 用品</h3>${row("推薦品項","香氛、沐浴、身體保養與居家香氛。")}${row("購買提醒","先試香；液體與噴霧商品注意航空行李規定。")}</div></div><div data-ypane="seven"${yt==="seven"?"":" hidden"}>${SEVEN.map((s,si)=>`<div class="card k-food"><h3>${s[0]}</h3>${row("特色",s[1])}${row("推薦程度",s[2])}${row("口味提醒",s[3])}</div>`).join("")}</div><div data-ypane="where"${yt==="where"?"":" hidden"}><p class="sub">到了現場想知道「這裡要買什麼」，直接看這一頁。品牌門市位置我沒有查到，標待確認。</p>
+  <div class="card k-shop"><h3>Big C Ratchadamri｜Day 3 晚上</h3><p class="sub">一次買齊：零食、茶粉、蜂蜜、料理包、藥妝日用。</p>${[1,2,0].map(i=>"").join("")}${row("零食",BUY[0][1].map(r=>r[0].split("／")[0]).join("、"))}${row("茶・蜂蜜・料理包",BUY[1][1].map(r=>r[0]).join("、"))}${row("藥妝日用",BUY[2][1].map(r=>r[0]).join("、"))}</div>
+  <div class="card k-shop"><h3>7-Eleven｜隨處可見</h3><p class="sub">補買與當下想吃的；部分零食和日用也有。</p>${row("推薦",SEVEN.map(x=>x[0]).join("、"))}</div>
+  <div class="card k-shop"><h3>ChaTraMue（CentralWorld）｜Day 4</h3>${row("買什麼","手標茶包、茶粉；現場可喝現做泰奶。")}</div>
+  <div class="card k-shop"><h3>TOFU（可選）｜Day 3 晚上</h3>${row("買什麼","保養、藥妝為主；逛不動就略過，改在 Big C 或機場補。")}</div>
+  <div class="card k-shop"><h3>Chatuchak 週末市集｜Day 4</h3>${row("買什麼","手作、服飾與雜貨；食品類不必在這裡買。")}</div>
+  <div class="card k-shop"><h3>BKK 機場｜Day 5</h3>${row("買什麼","Blue Elephant 料理包、椰子糖、J Fruit、腰果與鳳梨酥類伴手禮（Storm 2026 機場清單）；最後補買用，價格通常比 Big C 高（一般常識，待確認）。")}</div>
+  <div class="card k-shop"><h3>品牌專賣店</h3>${row("NaRaYa、GENTLEWOMAN、Jim Thompson",TB+" 門市位置尚未查到，出發前用 Google Maps 搜尋最近一間。")}${row("HARNN、THANN",TB+" 同上。")}${row("Mistine、Cathy Doll、4U2、Srichand","Big C、TOFU 與 7-Eleven／藥妝店常見；實際貨源以現場為準。")}</div></div><div data-ypane="tips"${yt==="tips"?"":" hidden"}><h2>${TI("ban")}先別大量買，小量試就好</h2>
+  <div class="card">${list(["Pocky／Pretz 的甜口味限定款：評價兩極，先買一包試","Bento 雞腿餅乾、番茄餅乾：多篇心得說普通","泰奶粉沖泡包：台灣也買得到，想嘗鮮再買；本行程 Day 4 會在 ChaTraMue 喝現做的","海苔捲、洋芋片：易碎，放隨身行李或最後再買","觀光區賣的羊奶片：價差大，要買就去超市看標價（乳製品入境規定見下方）"])}</div>
+  <h2>${TI("coin")}退稅（待確認）</h2>
   <div class="card"><p>Funliday 2026 文章寫：掛有 VAT Refund 標示的店，單店單日消費滿 ฿2,000 可索取退稅單；總額滿 ฿5,000，離境時在機場櫃台辦理。</p><p class="sub">泰國退稅規定近年有調整討論，出發前請到泰國稅務局官網確認現行規定。${TB}</p></div>
-  <h2>⚠️ 帶回台灣前先確認</h2>
+  <h2>${TI("warn")}帶回台灣前先確認</h2>
   <div class="card daily-alert"><ul><li>肉乾、肉鬆、香腸等肉製品，以及含肉泡麵／調理包，入境前務必查台灣最新檢疫規定；不要因為真空包裝就認定可以攜入。Blue Elephant 咖哩醬包（不含肉）相對單純，仍請看成分標示。</li><li>水果、植物與乳製品（如牛奶片）可能有檢疫限制；購買前確認品項與包裝。</li><li>液體、噴霧、蜂蜜、青草膏、香氛：手提行李單瓶 100 ml 內且需裝入透明袋，其餘放託運。</li><li>行動電源、含鋰電池的物品只能放手提行李，不能託運。</li><li>電子煙在泰國屬違法，不要帶入或購買。</li></ul><p class="links">${ext("動植物檢疫署入境旅客檢疫資訊","https://www.aphia.gov.tw/")}</p></div>
-  <h2>📚 資料來源</h2>
-  <div class="card"><p class="links">${ext("風傳媒：2026 泰國必買清單","https://www.storm.mg/lifestyle/11093769")}</p><p class="links">${ext("Funliday：2026 泰國 Big C 必買 22 款","https://www.funliday.com/posts/thailand-bigc-top22/")}</p><p class="sub">另參考 2026 年 twstay、shin.tw 的台灣旅遊整理。</p></div>`;
-  if(k==="tbc")return `${H("出發前待確認")}${tbcAuto()}<h2>其他待確認事項</h2>${TBC.map(t=>`<div class="card"><span class="tag ${t[0]==="已由官方確認"?"ok":"tbc"}">${t[0]}</span><p>${t[1]}</p></div>`).join("")}<div class="card"><h3>複核時間</h3>${row("前一個月",["簽證與 TDAC、潑水節公告","泰服與行李方案預約","航班時間"])}${row("前一週",["餐廳營業與訂位","天氣、換匯、eSIM"])}${row("前一天",["TDAC QR Code、線上報到","手機充電與離線開啟本站"])}</div>`;
- return `${H("宋干節與安全")}<div class="card k-sight"><h3>宋干節</h3>${list(["泰國傳統新年，浴佛、向長輩灑水祈福","2027 官方假期為 4/13–15；曼谷各活動場地與交通管制尚待主辦方公布","4/14、4/15 路上可能潑水、塞車；前後日部分場地可能仍有活動"])}<p class="links">${ext("泰國觀光局 Songkran 消息","https://www.tatnews.org/songkran-festival/")}</p></div>
+  <h2>${TI("note")}資料來源</h2>
+  <div class="card"><p class="links">${ext("風傳媒：2026 泰國必買清單","https://www.storm.mg/lifestyle/11093769")}</p><p class="links">${ext("Funliday：2026 泰國 Big C 必買 22 款","https://www.funliday.com/posts/thailand-bigc-top22/")}</p><p class="sub">另參考 2026 年 twstay、shin.tw 的台灣旅遊整理。</p></div></div>`}
+ if(k==="tbc")return `${H("出發前待確認")}${tbcAuto()}<h2>其他待確認事項</h2>${TBC.map(t=>`<div class="card"><span class="tag ${t[0]==="已由官方確認"?"ok":"tbc"}">${t[0]}</span><p>${t[1]}</p></div>`).join("")}<div class="card"><h3>複核時間</h3>${row("前一個月",["簽證與 TDAC、潑水節公告","泰服與行李方案預約","航班時間"])}${row("前一週",["餐廳營業與訂位","天氣、換匯、eSIM"])}${row("前一天",["TDAC QR Code、線上報到","手機充電與離線開啟本站"])}</div>`;
+ return `${H("宋干節與安全")}<div class="card"><h3>${TI("pill")}肚子不舒服怎麼辦</h3><p class="sub">症狀怎麼說、7-Eleven 與藥局分別買什麼，整理在小抄的「藥局」分頁。</p><a class="btn" href="#overview" data-gocheat="med">打開藥局小抄</a></div><div class="card k-sight"><h3>宋干節</h3>${list(["泰國傳統新年，浴佛、向長輩灑水祈福","2027 官方假期為 4/13–15；曼谷各活動場地與交通管制尚待主辦方公布","4/14、4/15 路上可能潑水、塞車；前後日部分場地可能仍有活動"])}<p class="links">${ext("泰國觀光局 Songkran 消息","https://www.tatnews.org/songkran-festival/")}</p></div>
  <div class="card"><h3>活動強度</h3>${row("高","Silom、Khao San Road：不列入行程")}${row("中至高","Siam、RCA 等 2026 年有大型活動")}${row("溫和","寺廟浴佛、商場文化展區；適合想體驗傳統文化、避開大型水戰的人，仍依現場人潮決定")}${row("替代","室內商場、咖啡廳、按摩；遇管制改搭 MRT／BTS")}</div>
  <div class="card"><h3>安全</h3>${list(["不用高壓水槍，不潑不願參與的人","手機、現金放防水袋；注意酒駕與濕滑路面","人多時背包前背，護照不交給陌生人","不搭未講價的拉客車，不接受路邊導覽或換匯","叫車核對車牌、車型、司機","不去偏僻區域；曝曬行程之間安排室內休息","安全警示以外交部領事事務局與泰國官方公告為準"])}</div>`}
 };
@@ -1058,87 +1128,87 @@ info(k){if(k==="prep")return `${H("行前須知")}<p class="sub">出發前要準
 /* ===== 互動插畫地圖（行程總覽） ===== */
 const MAP_DAYCOL={1:"#2F6FA8",2:"#E08A2E",3:"#D9547A",4:"#4E9F5B",5:"#8A63C7"};
 const MAP_POIS=[
- {id:"arrive",x:75.6,y:5.2,ic:"✈️",day:1,t:"抵達曼谷",en:"Suvarnabhumi Airport (BKK)",th:"สนามบินสุวรรณภูมิ",find:"CI831",
+ {id:"arrive",x:75.6,y:5.2,ic:"air",day:1,t:"抵達曼谷",en:"Suvarnabhumi Airport (BKK)",th:"สนามบินสุวรรณภูมิ",find:"CI831",
   intro:"4/14 搭 CI831 於 12:10 抵達素萬那普機場，入境、領行李後前往 Asok 的 Sib Kao Hotel。",
   fun:"素萬那普（สุวรรณภูมิ）意思是「黃金之地」，是東南亞最繁忙的機場之一。",
   good:["入境前先完成泰國數位入境卡 TDAC，細節看「行前須知」。","機場叫車請走正規排隊的計程車或 Grab，上車前核對目的地與計價方式。","落地後先處理網路（eSIM／SIM），再叫車。"],link:["#info/prep","行前須知"]},
- {id:"palace",x:35.1,y:18.5,ic:"🏯",day:2,t:"大皇宮與玉佛寺",en:"Grand Palace & Wat Phra Kaew",th:"พระบรมมหาราชวัง",find:"大皇宮",
+ {id:"palace",x:35.1,y:18.5,ic:"sight",day:2,t:"大皇宮與玉佛寺",en:"Grand Palace & Wat Phra Kaew",th:"พระบรมมหาราชวัง",find:"大皇宮",
   intro:"曼谷最華麗的皇家建築群，1782 年曼谷建都時由拉瑪一世興建，園區內的玉佛寺供奉泰國最神聖的佛像。",
   fun:"玉佛其實是以翠綠色的玉石雕成，高約 66 公分；國王每年會依季節（熱季、雨季、涼季）親自為祂更換金袍。",
   good:["服裝要求嚴格：有袖上衣、過膝下身，避免透視與緊身。","門票與開放時間以官方公告為準，常見約 08:30–15:30。","路上若有人說「今天關閉、帶你去別處」，多半是詐騙，直接走向正門。"]},
- {id:"watpho",x:55.6,y:22.6,ic:"🛕",day:2,t:"臥佛寺",en:"Wat Pho",th:"วัดโพธิ์",find:"臥佛寺",
+ {id:"watpho",x:55.6,y:22.6,ic:"sight",day:2,t:"臥佛寺",en:"Wat Pho",th:"วัดโพธิ์",find:"臥佛寺",
   intro:"以長約 46 公尺的金色臥佛聞名，也是泰式按摩的發源地與傳統醫學學校。",
   fun:"臥佛的腳底以螺鈿鑲嵌了 108 種吉祥圖案；殿內長廊有 108 個銅缽，投硬幣可祈福。",
   good:["同樣需要端莊服裝，進殿要脫鞋。","寺內有泰式按摩教學中心，若想體驗要先問位；行程以不繞路為主。","下午太陽大，帶水與傘。"]},
- {id:"somsak",x:60,y:11.7,ic:"🍲",day:1,t:"Somsak Pu Ob",en:"Somsak Pu Ob",th:"สมศักดิ์ปูอบ",find:"Somsak",key:"somsak",
+ {id:"somsak",x:60,y:11.7,ic:"food",day:1,t:"Somsak Pu Ob",en:"Somsak Pu Ob",th:"สมศักดิ์ปูอบ",find:"Somsak",key:"somsak",
   intro:"Day 1 逛完 Terminal 21、Pier 21 後，傍晚約 17:30 去吃晚餐的 Bib Gourmand 名店，以蟹肉與鮮蝦粉絲煲聞名。",
   fun:"「อบ」（op）是焗烤、悶煮的意思，粉絲煲就是把海鮮與冬粉放進砂鍋悶出湯汁。",
   good:["分量適合 3 人分食，海鮮價格先看菜單。","尖峰時段可能候位，叫車時給司機看泰文店名。","不吃辣：ไม่เผ็ดเลย"]},
- {id:"pier21",x:72.3,y:12.6,ic:"🍜",day:1,t:"Pier 21 美食街",en:"Pier 21 Food Terminal",th:"เพียร์ 21",find:"Pier 21",key:"pier",
+ {id:"pier21",x:72.3,y:12.6,ic:"food",day:1,t:"Pier 21 美食街",en:"Pier 21 Food Terminal",th:"เพียร์ 21",find:"Pier 21",key:"pier",
   intro:"Terminal 21 五樓的平價美食街，單品多在 40–90 泰銖，適合第一次點泰國在地小吃。",
   fun:"整個購物中心以機場為主題，每層樓是不同城市的街景，美食街就像「航站樓」。",
   good:["先在櫃台儲值餐卡，吃完可退剩餘金額，退卡前記得保留卡片。","可一人點一道、三人互相試吃。","Day 1 在 Terminal 21 逛完後買小點心；Day 2、Day 5 早餐也可作備案。"]},
- {id:"asiatique",x:87.4,y:11.7,ic:"🎡",day:1,t:"Asiatique 河濱夜市",en:"Asiatique The Riverfront",th:"เอเชียทีค เดอะ ริเวอร์ฟร้อนท์",find:"Asiatique",
+ {id:"asiatique",x:87.4,y:11.7,ic:"sight",day:1,t:"Asiatique 河濱夜市",en:"Asiatique The Riverfront",th:"เอเชียทีค เดอะ ริเวอร์ฟร้อนท์",find:"Asiatique",
   intro:"在舊碼頭倉庫群改建的河濱夜市，有摩天輪、商店、餐廳與河景。",
   fun:"這裡原是 1900 年代初丹麥東亞公司的倉庫與碼頭區，倉庫建築被保留下來改成商店。",
   good:["Sathorn Pier 有免費接駁船，營運約 16:00–23:30（官方資訊），末班以現場公告為準。","園區 11:00–00:00（Time Out），傍晚後較熱鬧；行程約 20:00 抵達，先吃晚餐再逛。","回程搭船比叫車塞在路上輕鬆。"]},
- {id:"massage",x:89.9,y:24.6,ic:"💆",day:2,t:"泰式按摩",en:"Thai Massage",th:"นวดแผนไทย",find:"Healthy Massage",
+ {id:"massage",x:89.9,y:24.6,ic:"massage",day:2,t:"泰式按摩",en:"Thai Massage",th:"นวดแผนไทย",find:"Healthy Massage",
   intro:"行程裡的按摩店都貼在當天路線旁，Day 1 Asiatique、Day 2 Asok、Day 4 Chit Lom 為彈性備選，不為按摩繞路。",
   fun:"泰式按摩（นวดไทย）已在 2019 年列入聯合國教科文組織人類非物質文化遺產。",
   good:["不踩背、力道輕一點：ไม่เหยียบ，เบาๆ","腳底按摩：นวดเท้า","先問有沒有三人同時段，預約或現場問位都可。"]},
- {id:"arun",x:32.7,y:33.5,ic:"🗼",day:3,t:"鄭王廟",en:"Wat Arun",th:"วัดอรุณ",find:"鄭王廟",
+ {id:"arun",x:32.7,y:33.5,ic:"sight",day:3,t:"鄭王廟",en:"Wat Arun",th:"วัดอรุณ",find:"鄭王廟",
   intro:"湄南河西岸的黎明寺，高聳的佛塔以彩色瓷片與貝殼裝飾，日光下閃閃發亮。",
   fun:"佛塔外牆的瓷片，據說有一部分來自舊時中國商船壓艙的瓷器碎片。",
   good:["穿泰服拍照要提好裙襬，塔階又陡又窄，穿裙子上下要小心。","同樣是寺廟，需端莊服裝。","下午逆光，上午拍照更好看。"]},
- {id:"iconsiam",x:49.8,y:36.6,ic:"🛍️",day:3,t:"ICONSIAM 美食市集",en:"ICONSIAM · SOOKSIAM",th:"สุขสยาม ไอคอนสยาม",find:"SOOKSIAM",key:"sooksiam",
+ {id:"iconsiam",x:49.8,y:36.6,ic:"shop",day:3,t:"ICONSIAM 美食市集",en:"ICONSIAM · SOOKSIAM",th:"สุขสยาม ไอคอนสยาม",find:"SOOKSIAM",key:"sooksiam",
   intro:"河畔大型購物中心，一樓的 SOOKSIAM 重現各地水上市場與小吃，是午餐與甜點據點。",
   fun:"SOOKSIAM 內部有人造河道與小船，模仿泰國各地的傳統市集。",
   good:["Pang Cha 泰奶刨冰安排在下午，三人分享一份剛好。","從 Sathorn Pier 可搭免費接駁船前往，營運時間以現場為準。","商場冷氣強，可帶薄外套。"]},
- {id:"erawan",x:71.1,y:38.1,ic:"🙏",day:3,t:"四面佛",en:"Erawan Shrine",th:"ศาลพระพรหมเอราวัณ",find:"四面佛",
+ {id:"erawan",x:71.1,y:38.1,ic:"sight",day:3,t:"四面佛",en:"Erawan Shrine",th:"ศาลพระพรหมเอราวัณ",find:"四面佛",
   intro:"位於 Ratchaprasong 十字路口的梵天神壇，是曼谷香火最盛的祈福景點。",
   fun:"1956 年為了化解興建飯店時的災厄而設，信眾許願成真後會請舞者在神壇獻舞還願。",
   good:["保持安靜，不要攀爬或遮擋信眾。","供品（花環、香）於神壇旁購買，價格先看牌。","距離 CentralWorld 步行即可，順路。"]},
- {id:"bigc",x:85,y:40,ic:"🛒",day:3,t:"Big C Ratchadamri",en:"Big C Ratchadamri",th:"บิ๊กซี ราชดำริ",find:"Big C",
+ {id:"bigc",x:85,y:40,ic:"shop",day:3,t:"Big C Ratchadamri",en:"Big C Ratchadamri",th:"บิ๊กซี ราชดำริ",find:"Big C",
   intro:"Day 3 晚餐後順路採買伴手禮的大型超市，零食、調味料、泰國品牌都找得到。",
   fun:"在超市買伴手禮，常比觀光區小店更容易比價，品項也更多。",
   good:["零食、調味包、泰茶包等伴手禮適合在這裡一次買齊。","易碎或需冷藏的商品先避開，行李重量要預留。","營業時間以現場公告為準，結帳前確認價格標示。"]},
- {id:"chatramue",x:91.5,y:39.3,ic:"🧋",day:4,t:"ChaTraMue 手標泰茶",en:"ChaTraMue",th:"ชาตรามือ",find:"ChaTraMue",key:"chatra",
+ {id:"chatramue",x:91.5,y:39.3,ic:"cup",day:4,t:"ChaTraMue 手標泰茶",en:"ChaTraMue",th:"ชาตรามือ",find:"ChaTraMue",key:"chatra",
   intro:"泰國老字號茶品牌，是三人行程的「必喝泰奶」，Day 4 下午在 CentralWorld 喝。",
   fun:"品牌以手持茶包為標誌，在泰國已有數十年歷史；傳統泰奶的橘紅色常來自茶葉與食用色素。",
   good:["點冰泰奶：ชาไทยเย็น；少糖：หวานน้อย。","不加煉乳可說：ไม่ใส่นมข้นหวาน（可先問店員能否調整）。","Karun Thai Tea 只列額外選擇，不列必訪。"]},
- {id:"floating",x:33.5,y:49.8,ic:"🚤",day:4,t:"水上市場",en:"Khlong Lat Mayom Floating Market",th:"ตลาดน้ำคลองลัดมะยม",find:"Khlong Lat Mayom",
+ {id:"floating",x:33.5,y:49.8,ic:"boat",day:4,t:"水上市場",en:"Khlong Lat Mayom Floating Market",th:"ตลาดน้ำคลองลัดมะยม",find:"Khlong Lat Mayom",
   intro:"曼谷在地人去的水上市場，岸上攤位與船上現煮的小吃都很有生活感。",
   fun:"和大型觀光水上市場不同，這裡以在地人與週末客為主，很多攤位在船上現煮。",
   good:["只在週末營業，4/17 是週六，建議 08:30 前到，避開午後高溫。","多為現金，帶零錢。","點餐時直接指著菜或給店員看泰文菜名。"]},
- {id:"chatuchak",x:53.9,y:52.9,ic:"🎪",day:4,t:"Chatuchak 週末市集",en:"Chatuchak Weekend Market",th:"ตลาดนัดจตุจักร",find:"Chatuchak",
+ {id:"chatuchak",x:53.9,y:52.9,ic:"shop",day:4,t:"Chatuchak 週末市集",en:"Chatuchak Weekend Market",th:"ตลาดนัดจตุจักร",find:"Chatuchak",
   intro:"全世界最大的週末市集之一，有衣服、手作、家飾、寵物與各式小吃。",
   fun:"市集有上萬個攤位，分成約 27 個區域；市集內的鐘塔是最好找的集合地標。",
   good:["下午很熱，走累了就進冷氣商場或喝泰奶休息。","手機與錢包放在前面，人多注意扒手。","殺價微笑一點，買多件再問折扣。"]},
- {id:"benkoff",x:66.6,y:56.5,ic:"🐶",day:4,t:"BENKOFF 臘腸狗咖啡廳",en:"BENKOFF",th:"เบ็นคอฟฟ์",find:"BENKOFF",key:"benkoff",
+ {id:"benkoff",x:66.6,y:56.5,ic:"paw",day:4,t:"BENKOFF 臘腸狗咖啡廳",en:"BENKOFF",th:"เบ็นคอฟฟ์",find:"BENKOFF",key:"benkoff",
   intro:"Thong Lo 的臘腸狗咖啡廳，是 Day 4 的療癒休息站，本行程安排在 4/17 下午。",
   fun:"店內的臘腸狗會「上班」，通常約中午才出勤，評論提到約 14:00 較熱鬧。",
   good:["每月 16 日公休，4/17 可去；出發前看店家 Instagram 確認狗狗出勤。","座位有限，尖峰可能候位。","請勿餵食或追逐狗狗。"]},
- {id:"siam",x:82.5,y:54.5,ic:"🏬",day:4,t:"Siam 購物商圈",en:"Siam Square",th:"สยามสแควร์",find:"True Alpha Hub",
+ {id:"siam",x:82.5,y:54.5,ic:"shop",day:4,t:"Siam 購物商圈",en:"Siam Square",th:"สยามสแควร์",find:"True Alpha Hub",
   intro:"曼谷年輕人逛街的核心，有 True Alpha Hub 大螢幕、Gentle Woman 旗艦店與各種泰國設計品牌。",
   fun:"BTS Siam 站是兩條主線的轉乘站，這裡也是曼谷交通的心臟。",
   good:["Gentle Woman 以及 True Alpha Hub 都在 Siam Square 步行範圍內，不用叫車。","逛街時間有彈性，天氣太熱可去購物中心休息。","店家營業時間以現場公告為準。"]},
- {id:"niyom",x:94.4,y:54.5,ic:"🥘",day:4,t:"Thai Niyom 泰式料理",en:"Thai Niyom Cuisine",th:"ร้านอาหารไทยนิยม",find:"Thai Niyom",key:"thainiyom",
+ {id:"niyom",x:94.4,y:54.5,ic:"food",day:4,t:"Thai Niyom 泰式料理",en:"Thai Niyom Cuisine",th:"ร้านอาหารไทยนิยม",find:"Thai Niyom",key:"thainiyom",
   intro:"Day 4 晚餐首選，Bib Gourmand 餐廳，主打北部與南部的泰式家常菜拼盤。",
   fun:"Chiang Mai 與 Phuket 套餐可以一次吃到北部與南部風味，三人分食很方便。",
   good:["備選 Somtam Nua，需確認分店與營業時間。","微辣以下可先說：เผ็ดน้อย。","尖峰可能候位，先確認是否可預約。"]},
- {id:"outlet",x:71.1,y:66.8,ic:"👜",day:5,t:"Central Village Outlet",en:"Central Village",th:"เซ็นทรัล วิลเลจ",find:"Central Village",
+ {id:"outlet",x:71.1,y:66.8,ic:"bag",day:5,t:"Central Village Outlet",en:"Central Village",th:"เซ็นทรัล วิลเลจ",find:"Central Village",
   intro:"靠近機場的露天 Outlet，Day 5 高雄航班（CI840）旅客退房後的逛街與午餐地點。",
   fun:"露天 Outlet 以國際品牌折扣為主，離機場近，適合返程前一次買完。",
   good:["退房後行李先寄放或隨車，確認接送車時間。","14:30 前離開前往 BKK，留足報到時間。","桃園航班（CI832）旅客直接前往機場。"]},
- {id:"songkran",x:12,y:86,ic:"🔫",day:0,t:"潑水節 Songkran",en:"Songkran Water Festival",th:"เทศกาลสงกรานต์",
+ {id:"songkran",x:12,y:86,ic:"drop",day:0,t:"潑水節 Songkran",en:"Songkran Water Festival",th:"เทศกาลสงกรานต์",
   intro:"每年 4 月中旬是泰國新年潑水節，4/13–15 為官方假期，行程 4/14–4/18 剛好遇到尾聲。",
   fun:"聯合國教科文組織在 2023 年將泰國潑水節列入人類非物質文化遺產代表作名錄。",
   good:["手機、護照、現金請放防水袋，避免白衣與易透的衣服。","不要潑向僧侶、長者、嬰兒與騎機車的人。","有人替你抹香粉（ดินสอพอง）是祝福，臉上抹到不用緊張。"],link:["#info/prep","行前須知與安全"]},
- {id:"hotel",x:76,y:84,ic:"🏨",day:0,t:"Sib Kao Hotel",en:"Sib Kao Hotel · Sukhumvit Soi 19",th:"สุขุมวิท ซอย 19",
+ {id:"hotel",x:76,y:84,ic:"hotel",day:0,t:"Sib Kao Hotel",en:"Sib Kao Hotel · Sukhumvit Soi 19",th:"สุขุมวิท ซอย 19",
   intro:"整趟旅程的住宿，位於 Sukhumvit Soi 19，靠近 BTS Asok 與 MRT Sukhumvit。",
   fun:"Sukhumvit 路的巷子依單雙號分兩側，Soi 19 位於奇數號的北側。",
   good:["Grab 叫車時用泰文地址或地圖釘選，避免司機找錯。","晚間返回飯店時注意潑水節期間的人潮與交通。","住宿與行李資訊在「住宿」頁。"],link:["#stay","住宿頁"]},
- {id:"tuktuk",x:92,y:83,ic:"🛺",day:0,t:"嘟嘟車 Tuk-tuk",en:"Tuk-tuk",th:"ตุ๊กตุ๊ก",
+ {id:"tuktuk",x:92,y:83,ic:"taxi",day:0,t:"嘟嘟車 Tuk-tuk",en:"Tuk-tuk",th:"ตุ๊กตุ๊ก",
   intro:"曼谷的特色三輪車，短程拍照與體驗好玩，但價格要上車前談好。",
   fun:"「ตุ๊กตุ๊ก」是模仿引擎聲的擬聲詞。",
   good:["上車前先問價：ราคาเท่าไหร่","不要跟著路人去購物店或加油站繞路。","一般移動以 Grab、BTS 與 MRT 為主，更穩定。"]},
@@ -1154,11 +1224,11 @@ function mapPoiHTML(p){
  const col=p.day?MAP_DAYCOL[p.day]:"#2F6FA8";
  const info=[it&&it.t?row("行程時間",esc(it.t)):"",it&&it.hours?row("營業／開放",esc(it.hours)):"",f&&f.hours&&!(it&&it.hours)?row("營業／開放",esc(f.hours)):"",it&&it.stay?row("停留",esc(it.stay)):"",it&&it.price?row("費用",esc(it.price)):"",it&&it.how?row("交通",esc(it.how)):""].join("");
  const dishes=f&&f.dish&&f.dishThai?`<h4>推薦菜色（中文＋泰文）</h4>${pairedDishHTML(f.dish,f.dishThai)}`:"";
- return `<div class="poi-head" style="--pc:${col}"><span class="poi-daychip">${p.day?"Day "+p.day:"旅行小知識"}</span><h3 id="poiTitle"><span class="poi-ic">${p.ic}</span>${esc(p.t)}</h3><p class="poi-sub">${esc(p.en)}　<span lang="th">${esc(p.th)}</span></p></div>
+ return `<div class="poi-head" style="--pc:${col}"><span class="poi-daychip">${p.day?"Day "+p.day:"旅行小知識"}</span><h3 id="poiTitle"><span class="poi-ic">${TI(p.ic)}</span>${esc(p.t)}</h3><p class="poi-sub">${esc(p.en)}　<span lang="th">${esc(p.th)}</span></p></div>
  <p class="poi-intro">${esc(p.intro)}</p>
- <section class="poi-box fun"><h4>✨ Fun fact</h4><p>${esc(p.fun)}</p></section>
- <section class="poi-box good"><h4>👍 Good to know</h4>${list(p.good.map(esc))}</section>
- ${info?`<section class="poi-box info"><h4>🕒 行程資訊</h4>${info}</section>`:""}${dishes}
+ <section class="poi-box fun"><h4>${TI("spark")}Fun fact</h4><p>${esc(p.fun)}</p></section>
+ <section class="poi-box good"><h4>${TI("thumb")}Good to know</h4>${list(p.good.map(esc))}</section>
+ ${info?`<section class="poi-box info"><h4>${TI("clock")}行程資訊</h4>${info}</section>`:""}${dishes}
  <div class="poi-actions">${p.day?`<a class="btn" href="#daily/${p.day}" data-poi-close>查看 Day ${p.day} 行程</a>`:""}${p.link?`<a class="btn alt" href="${p.link[0]}" data-poi-close>${esc(p.link[1])}</a>`:""}<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.en)}">Google 地圖</a></div>`}
 function mapOverview(){
  const zoomed=!!(S.mapZoom);
@@ -1215,8 +1285,8 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e
  if(e.target.id==="checkAdd"){S.customChecks=S.customChecks||[];S.customChecks.push(f.get("item"));save();render(true);return}
  if(e.target.id==="add"){S.exp.push({cat:f.get("cat"),cur:f.get("cur"),name:f.get("name"),amt:+f.get("amt")||0});save();render(true)}
 });
-document.addEventListener("click",e=>{const t=e.target;const gb=t.closest&&t.closest("[data-grab]");if(gb){const txt=gb.dataset.grab;const done=()=>{let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";document.body.appendChild(el)}el.textContent="已複製目的地「"+txt+"」，到 Grab 貼上搜尋";el.classList.add("on");setTimeout(()=>el.classList.remove("on"),3500);setTimeout(()=>{location.href="grab://"},500)};try{navigator.clipboard.writeText(txt).then(done,done)}catch(_){done()}return}const bst=t.closest&&t.closest("[data-btab]");if(bst){window.BK_TAB=bst.dataset.btab;document.querySelectorAll("[data-btab]").forEach(b=>{const on=b===bst;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-bpane]").forEach(p=>{p.hidden=p.dataset.bpane!==bst.dataset.btab});return}const cst=t.closest&&t.closest("[data-csub]");if(cst){window.CHEAT_SUB=cst.dataset.csub;document.querySelectorAll("[data-csub]").forEach(b=>{const on=b===cst;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-cpane]").forEach(p=>{p.hidden=p.dataset.cpane!==cst.dataset.csub});return}const ds=t.closest&&t.closest("[data-dstep]");if(ds){window.DEST_M=ds.dataset.dstep==="auto"?null:{i:(window.DEST_N||0)+Number(ds.dataset.dstep),ts:Date.now()};const pn=document.getElementById("destPanel");if(pn){pn.innerHTML=destPanel();enhanceThai(pn)}return}const ot=t.closest&&t.closest("[data-otab]");if(ot){window.OV_TAB=ot.dataset.otab;document.querySelectorAll("[data-otab]").forEach(b=>{const on=b===ot;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-opane]").forEach(p=>{p.hidden=p.dataset.opane!==ot.dataset.otab});return}const ft=t.closest&&t.closest("[data-ftab]");if(ft){window.FOOD_TAB=ft.dataset.ftab;document.querySelectorAll("[data-ftab]").forEach(b=>{const on=b===ft;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-fpane]").forEach(p=>{p.hidden=p.dataset.fpane!==ft.dataset.ftab});return}const speak=t.closest&&t.closest("[data-speak]");if(speak){e.preventDefault();e.stopPropagation();playThai(speak.dataset.speak,speak);return}
- const db=t.closest&&t.closest("[data-done]");if(db){e.preventDefault();const id=db.dataset.done;S.done=S.done||{};S.done[id]=!S.done[id];save();document.querySelectorAll('[data-done="'+id+'"]').forEach(b=>{b.classList.toggle("on",!!S.done[id]);b.setAttribute("aria-pressed",!!S.done[id]);b.textContent=(S.done[id]?"✅ ":"☐ ")+b.dataset.lbl;const c=b.closest("details.card");if(c)c.classList.toggle("is-done",!!S.done[id])});return}
+document.addEventListener("click",e=>{const t=e.target;const gb=t.closest&&t.closest("[data-grab]");if(gb){const txt=gb.dataset.grab;const done=()=>{let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";document.body.appendChild(el)}el.textContent="已複製目的地「"+txt+"」，到 Grab 貼上搜尋";el.classList.add("on");setTimeout(()=>el.classList.remove("on"),3500);setTimeout(()=>{location.href="grab://"},500)};try{navigator.clipboard.writeText(txt).then(done,done)}catch(_){done()}return}const bst=t.closest&&t.closest("[data-btab]");if(bst){window.BK_TAB=bst.dataset.btab;document.querySelectorAll("[data-btab]").forEach(b=>{const on=b===bst;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-bpane]").forEach(p=>{p.hidden=p.dataset.bpane!==bst.dataset.btab});return}const yst=t.closest&&t.closest("[data-ytab]");if(yst){window.BUY_TAB=yst.dataset.ytab;document.querySelectorAll("[data-ytab]").forEach(b=>{const on=b===yst;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-ypane]").forEach(p=>{p.hidden=p.dataset.ypane!==yst.dataset.ytab});return}const gcm=t.closest&&t.closest("[data-gocheat]");if(gcm){window.OV_TAB="cheat";window.CHEAT_SUB=gcm.dataset.gocheat}const cst=t.closest&&t.closest("[data-csub]");if(cst){window.CHEAT_SUB=cst.dataset.csub;document.querySelectorAll("[data-csub]").forEach(b=>{const on=b===cst;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-cpane]").forEach(p=>{p.hidden=p.dataset.cpane!==cst.dataset.csub});return}const ds=t.closest&&t.closest("[data-dstep]");if(ds){window.DEST_M=ds.dataset.dstep==="auto"?null:{i:(window.DEST_N||0)+Number(ds.dataset.dstep),ts:Date.now()};const pn=document.getElementById("destPanel");if(pn){pn.innerHTML=destPanel();enhanceThai(pn)}return}const ot=t.closest&&t.closest("[data-otab]");if(ot){window.OV_TAB=ot.dataset.otab;document.querySelectorAll("[data-otab]").forEach(b=>{const on=b===ot;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-opane]").forEach(p=>{p.hidden=p.dataset.opane!==ot.dataset.otab});return}const ft=t.closest&&t.closest("[data-ftab]");if(ft){window.FOOD_TAB=ft.dataset.ftab;document.querySelectorAll("[data-ftab]").forEach(b=>{const on=b===ft;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.querySelectorAll("[data-fpane]").forEach(p=>{p.hidden=p.dataset.fpane!==ft.dataset.ftab});return}const speak=t.closest&&t.closest("[data-speak]");if(speak){e.preventDefault();e.stopPropagation();playThai(speak.dataset.speak,speak);return}
+ const db=t.closest&&t.closest("[data-done]");if(db){e.preventDefault();const id=db.dataset.done;S.done=S.done||{};S.done[id]=!S.done[id];save();document.querySelectorAll('[data-done="'+id+'"]').forEach(b=>{b.classList.toggle("on",!!S.done[id]);b.setAttribute("aria-pressed",!!S.done[id]);b.innerHTML=TI(S.done[id]?"checkc":"circ")+" "+esc(b.dataset.lbl);const c=b.closest("details.card");if(c)c.classList.toggle("is-done",!!S.done[id])});return}
  const cp=t.closest&&t.closest("[data-copy]");if(cp&&!t.closest("button,a")){e.preventDefault();copyThai(cp.dataset.copy);return}
  const poi=t.closest&&t.closest("[data-poi]");if(poi){e.preventDefault();openPoi(poi.dataset.poi);return}
  const pc=t.closest&&t.closest("[data-poi-close]");if(pc){if(pc.tagName!=="A")e.preventDefault();closePoi();return}
