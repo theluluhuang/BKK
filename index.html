@@ -595,15 +595,15 @@ body.drv-open{overflow:hidden}
 .drv-act{display:flex;gap:10px;margin-top:24px}.drv-act button{flex:1;min-height:50px;border-radius:16px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .drv-play{border:1px solid #D9B76B;background:#FFF6DE;color:#7A5514}
 .drv-th.long{font-size:clamp(24px,7.2vw,32px)}
-.wx-bar{margin:0 0 12px;border-radius:16px;background:linear-gradient(135deg,#E8F3F6,#F3F8F4);border:1px solid #CFE0E5;overflow:hidden}
-.wx-bar summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 10px 10px 12px;cursor:pointer}
+.wx-bar{margin:0 0 14px;border-radius:20px;background:linear-gradient(160deg,#DDEEF6 0%,#EEF6F1 100%);border:1px solid rgba(110,160,185,.35);box-shadow:0 6px 18px rgba(46,84,104,.08);overflow:hidden}
+.wx-bar summary{list-style:none;display:grid;grid-template-columns:48px 1fr auto;grid-template-areas:"ic t tog" "tip tip tip";align-items:center;column-gap:12px;row-gap:10px;padding:12px 14px;cursor:pointer}
 .wx-bar summary::-webkit-details-marker{display:none}
-.wx-l{display:flex;flex-direction:column;align-items:center;gap:1px;padding-right:10px;border-right:1px solid #CFE0E5;color:#2E5468;min-width:72px}
-.wx-l .ti{width:24px;height:24px;margin:0}.wx-l b{font-size:15px;white-space:nowrap}.wx-l small{font-size:12px;color:#3E6475}
-.wx-tip{font-size:14px;line-height:1.5;color:#263646}
-.wx-tog::after{content:"詳細 ▾";display:inline-block;font-size:12.5px;font-weight:700;color:#2E5468;white-space:nowrap;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid #CFE0E5}
+.wx-ic{grid-area:ic;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(46,84,104,.12);color:#E39B12}.wx-ic .ti{width:28px;height:28px;margin:0}
+.wx-t{grid-area:t;display:flex;flex-direction:column;line-height:1.25;min-width:0}.wx-t small{font-size:12px;font-weight:600;color:#3E6475;letter-spacing:.04em}.wx-t b{font-size:22px;font-weight:800;color:#1F4458;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.wx-t em{font-style:normal;font-size:12px;color:#3E6475}
+.wx-tog{grid-area:tog}.wx-tog::after{content:"詳細 ▾";display:inline-block;font-size:13px;font-weight:700;color:#2E5468;white-space:nowrap;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.85);border:1px solid rgba(110,160,185,.4)}
 .wx-bar[open] .wx-tog::after{content:"收起 ▴"}
-.wx-body{padding:10px 12px 12px;border-top:1px dashed #CFE0E5;background:rgba(255,255,255,.5)}.wx-body .wx-main{font-weight:700;color:#2E5468}
+.wx-tip{grid-area:tip;display:block;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.72);font-size:14.5px;line-height:1.6;color:#263646}.wx-tip i{display:inline-block;margin:0 8px 0 0;padding:1px 8px;border-radius:99px;background:#2E5468;color:#fff;font-style:normal;font-size:12px;font-weight:700;vertical-align:1px}
+.wx-body{margin:0 14px 14px;padding:12px;border-radius:14px;background:rgba(255,255,255,.6);font-size:14px}.wx-body .wx-main{font-weight:700;color:#2E5468}
 .wx-act{display:flex;gap:8px;margin-top:10px}.wx-act .btn{flex:1;min-height:40px;font-size:13px;margin:0}
 .ns-label,.now-badge{background:#BF3A23!important}
 .now-line button span{color:#4F5A6B!important}.now-line button.on span{color:#E9E3D2!important}.now-line button.past{opacity:.62}
@@ -1182,7 +1182,7 @@ async function getBangkokWeather(){
 }
 function alertHTML(a){const more=a.length>2;return `<section class="card daily-alert${more?" collapsed":""}"><h3>✦ 今日特別注意</h3><ul>${a.map((x,i)=>`<li${i>=2?' class="more"':""}>${x}</li>`).join("")}</ul>${more?`<button type="button" class="alert-more" data-alert-more="${a.length}" aria-expanded="false">展開全部（${a.length}）</button>`:""}</section>`}
 const WXTIP={"2027-04-14":"午後可能有短暫陣雨，加上潑水一定會濕：帶一套替換衣物，手機裝防水袋。","2027-04-15":"今天戶外曬最久（大皇宮、臥佛寺、老街）：帽子、防曬、水必帶，中午盡量躲室內或樹蔭。","2027-04-16":"穿泰服在戶外拍照很悶熱：帶手持小風扇和吸油面紙，拍完多補水。","2027-04-17":"水上市場和 Chatuchak 都在戶外：出門前擦好防曬，市集裡隨時買水喝。","2027-04-18":"今天大多在室內和機場，冷氣很強：帶件薄外套上飛機。"};
-function wxChip(icon,range,tag,body,date,rain){const tip=(WXTIP[date]||"")+(rain>=40?`降雨機率 ${rain}%，記得帶傘。`:"");return `<summary><span class="wx-l">${icon}<b>${range}</b><small>${tag}</small></span><span class="wx-tip">${tip||"點右邊看天氣詳細資料"}</span><span class="wx-tog" aria-hidden="true"></span></summary><div class="wx-body">${body}<div class="wx-act"><button class="btn alt" type="button" data-weather-refresh="1">重新整理天氣</button><button class="btn alt" type="button" data-wx-close="1">收起 ▴</button></div></div>`}
+function wxChip(icon,range,tag,body,date,rain){const tip=(WXTIP[date]||"")+(rain>=40?`降雨機率 ${rain}%，記得帶傘。`:"");return `<summary><span class="wx-ic">${icon}</span><span class="wx-t"><small>曼谷天氣</small><b>${range}</b><em>${tag}</em></span><span class="wx-tog" aria-hidden="true"></span>${tip?`<span class="wx-tip"><i>今日叮嚀</i>${tip}</span>`:""}</summary><div class="wx-body">${body}<div class="wx-act"><button class="btn alt" type="button" data-weather-refresh="1">重新整理天氣</button><button class="btn alt" type="button" data-wx-close="1">收起 ▴</button></div></div>`}
 function aprilClimateHTML(date){
  return wxChip(TI("sun"),"26–35°C","4 月平均",`<div class="wx-meta">逐日預報尚未開放；依 ICAO 曼谷氣候資料，4 月平均最低約 26.1°C、最高約 34.9°C，月平均降雨約 65 mm、約 4 個雨日。午後可能有短暫陣雨，這是氣候參考，不是當日預報。資料：${ext("ICAO 曼谷氣候資料","https://www.icao.int/climatological-information-bangkok")}</div><div class="wx-meta">${date}｜出發前 7–10 天再看逐日預報</div>`,date);
 }
