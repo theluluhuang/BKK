@@ -600,7 +600,8 @@ body.drv-open{overflow:hidden}
 .wx-bar summary::-webkit-details-marker{display:none}
 .wx-ic{grid-area:ic;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(46,84,104,.12);color:#E39B12}.wx-ic .ti{width:28px;height:28px;margin:0}
 .wx-t{grid-area:t;display:flex;flex-direction:column;line-height:1.25;min-width:0}.wx-t small{font-size:12px;font-weight:600;color:#3E6475;letter-spacing:.04em}.wx-t b{font-size:22px;font-weight:800;color:#1F4458;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.wx-t em{font-style:normal;font-size:12px;color:#3E6475}
-.wx-tog{grid-area:tog;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(46,84,104,.14);transition:background .2s}
+.wx-ctl{grid-area:tog;display:flex;align-items:center;gap:8px}.wx-src{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:0;vertical-align:1px}.wx-src.est{background:#E7ECF1;color:#3E5466;border:1px solid #C6D2DC}.wx-src.live{background:#DDF1E4;color:#1D6B3C;border:1px solid #A9D8B8}.wx-ib.spin svg{animation:wxspin .8s linear infinite}@keyframes wxspin{to{transform:rotate(360deg)}}
+.wx-tog{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(46,84,104,.14);transition:background .2s}
 .wx-tog i,.wx-up{display:block;width:9px;height:9px;border-right:2.5px solid #2E5468;border-bottom:2.5px solid #2E5468;transform:translateY(-2px) rotate(45deg);transition:transform .25s ease}
 .wx-bar[open] .wx-tog{background:#2E5468}.wx-bar[open] .wx-tog i{border-color:#fff;transform:translateY(2px) rotate(-135deg)}
 .wx-up{transform:translateY(2px) rotate(-135deg)}
@@ -666,6 +667,7 @@ const TZ="Asia/Bangkok", KEY="bkk2027-v1";
 let S={chk:{},open:{},res:{},exp:[],rate:0,rateDate:"",done:{}};
 if(Number(S.rate)===1&&!S.rateDate)S.rate=0;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
+S.open={};/* 卡片展開狀態不跨次保存：每次打開網頁都從收合開始 */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const map=q=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q);
@@ -1061,7 +1063,7 @@ function nowPanel(){const day=nowDay();if(!day)return "";const L=nowList(day);if
  const idx=window.NOWX===null?auto:Math.min(Math.max(window.NOWX,0),L.length-1),x=L[idx];
  const st=y=>m>=y.w.end?"已結束":m>=y.w.start?"進行中":"尚未開始";
  const done=m>=L[L.length-1].w.end;
- const id=`d${day.n}-${x.i}`,keep=S.open[id];S.open[id]=true;let body="";try{body=card(x.item,id,day.date)}finally{if(!keep)delete S.open[id]}
+ const id=`d${day.n}-${x.i}`,body=card(x.item,id,day.date);
  return `<section class="card now-panel" id="now"><div class="now-head"><h2>${TI("clock")}目前行程</h2><span class="sub">曼谷時間 ${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}${done?"｜今天行程已結束":""}</span></div>
  <div class="now-line">${L.map((y,j)=>`<button type="button" class="${j===idx?"on ":""}${m>=y.w.end?"past":""}" data-nowgo="${j}"><b>${y.item.t.replace(/^約\s*/,"").slice(0,5)}</b><span>${esc(y.item.n.replace(/^.*：/,"").slice(0,12))}</span></button>`).join("")}</div>
  ${day.special&&day.special.length?`<details class="cd-worship now-notes"><summary>${TI("warn")}今日注意事項</summary>${list(day.special)}</details>`:""}
@@ -1185,7 +1187,7 @@ async function getBangkokWeather(){
 }
 function alertHTML(a){const more=a.length>2;return `<section class="card daily-alert${more?" collapsed":""}"><h3>✦ 今日特別注意</h3><ul>${a.map((x,i)=>`<li${i>=2?' class="more"':""}>${x}</li>`).join("")}</ul>${more?`<button type="button" class="alert-more" data-alert-more="${a.length}" aria-expanded="false">展開全部（${a.length}）</button>`:""}</section>`}
 const WXTIP={"2027-04-14":"午後可能有短暫陣雨，加上潑水一定會濕：帶一套替換衣物，手機裝防水袋。","2027-04-15":"今天戶外曬最久（大皇宮、臥佛寺、老街）：帽子、防曬、水必帶，中午盡量躲室內或樹蔭。","2027-04-16":"穿泰服在戶外拍照很悶熱：帶手持小風扇和吸油面紙，拍完多補水。","2027-04-17":"水上市場和 Chatuchak 都在戶外：出門前擦好防曬，市集裡隨時買水喝。","2027-04-18":"今天大多在室內和機場，冷氣很強：帶件薄外套上飛機。"};
-function wxChip(icon,range,tag,body,date,rain){const tip=(WXTIP[date]||"")+(rain>=40?`降雨機率 ${rain}%，記得帶傘。`:"");return `<summary><span class="wx-ic">${icon}</span><span class="wx-t"><small>曼谷天氣</small><b>${range}</b><em>${tag}</em></span><span class="wx-tog" aria-hidden="true"><i></i></span>${tip?`<span class="wx-tip"><i>今日叮嚀</i>${tip}</span>`:""}</summary><div class="wx-body">${body}<div class="wx-act"><button class="wx-ib" type="button" data-weather-refresh="1" aria-label="重新整理天氣" title="重新整理天氣"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button><button class="wx-ib" type="button" data-wx-close="1" aria-label="收起天氣" title="收起"><i class="wx-up" aria-hidden="true"></i></button></div></div>`}
+function wxChip(icon,range,tag,body,date,rain,live){const tip=(WXTIP[date]||"")+(rain>=40?`降雨機率 ${rain}%，記得帶傘。`:"");return `<summary><span class="wx-ic">${icon}</span><span class="wx-t"><small>曼谷天氣<span class="wx-src ${live?"live":"est"}">${live?"即時預報":"預估"}</span></small><b>${range}</b><em>${tag}</em></span><span class="wx-ctl"><button class="wx-ib" type="button" data-weather-refresh="1" aria-label="重新整理天氣" title="重新整理天氣"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button><span class="wx-tog" aria-hidden="true"><i></i></span></span>${tip?`<span class="wx-tip"><i>今日叮嚀</i>${tip}</span>`:""}</summary><div class="wx-body">${body}</div>`}
 function aprilClimateHTML(date){
  return wxChip(TI("sun"),"26–35°C","4 月平均",`<div class="wx-meta">逐日預報尚未開放；依 ICAO 曼谷氣候資料，4 月平均最低約 26.1°C、最高約 34.9°C，月平均降雨約 65 mm、約 4 個雨日。午後可能有短暫陣雨，這是氣候參考，不是當日預報。資料：${ext("ICAO 曼谷氣候資料","https://www.icao.int/climatological-information-bangkok")}</div><div class="wx-meta">${date}｜出發前 7–10 天再看逐日預報</div>`,date);
 }
@@ -1198,7 +1200,7 @@ async function updateWeather(){
    const i=(d.time||[]).indexOf(el.dataset.weather);if(i<0)return;
    const code=d.weather_code?.[i],hi=d.temperature_2m_max?.[i],lo=d.temperature_2m_min?.[i],rain=d.precipitation_probability_max?.[i];
    if(hi==null||lo==null)return;
-   const op=el.open;el.innerHTML=wxChip(weatherIcon(code),`${Math.round(lo)}–${Math.round(hi)}°C`,rain==null?(WX_CODES[code]||"預報"):`雨 ${rain}%`,`<div class="wx-main">${WX_CODES[code]||"天氣狀況"}｜${Math.round(lo)}–${Math.round(hi)}°C</div><div class="wx-meta">降雨機率 ${rain==null?"尚無資料":rain+"%"}｜${el.dataset.weather}｜Open-Meteo 短期預報</div>`,el.dataset.weather,rain);el.open=op;
+   const op=el.open;el.innerHTML=wxChip(weatherIcon(code),`${Math.round(lo)}–${Math.round(hi)}°C`,rain==null?(WX_CODES[code]||"預報"):`雨 ${rain}%`,`<div class="wx-main">${WX_CODES[code]||"天氣狀況"}｜${Math.round(lo)}–${Math.round(hi)}°C</div><div class="wx-meta">降雨機率 ${rain==null?"尚無資料":rain+"%"}｜${el.dataset.weather}｜Open-Meteo 短期預報</div>`,el.dataset.weather,rain,1);el.open=op;
   });
  }catch(e){/* 保留氣候估計，避免天氣區塊空白 */}
 }
@@ -1568,7 +1570,7 @@ document.addEventListener("click",e=>{const t=e.target;const gb=t.closest&&t.clo
  const mzb=t.closest&&t.closest("[data-mz]");if(mzb){e.preventDefault();const ms=document.getElementById("mapScroll");if(ms){const o=S.mz||0,n=Math.max(0,Math.min(3,o+Number(mzb.dataset.mz)));if(n!==o){const cx=(ms.scrollLeft+ms.clientWidth/2)/ms.scrollWidth;ms.className="map-scroll zl"+n;S.mz=n;ms.scrollLeft=cx*ms.scrollWidth-ms.clientWidth/2}}return}
  const mz=t.closest&&t.closest("[data-map-zoom]");if(mz){e.preventDefault();S.mapZoom=!S.mapZoom;const ms=document.getElementById("mapScroll");if(ms){ms.classList.toggle("zoomed",S.mapZoom);mz.textContent=S.mapZoom?"縮小地圖":"放大地圖";if(S.mapZoom)ms.scrollLeft=(ms.scrollWidth-ms.clientWidth)/2;else ms.scrollLeft=0}return}if(t.dataset.del!==undefined){S.exp.splice(+t.dataset.del,1);save();render(true)}
  if(t.dataset.customCheckDel!==undefined){S.customChecks.splice(+t.dataset.customCheckDel,1);if(S.customChecksDone)delete S.customChecksDone[t.dataset.customCheckDel];save();render(true)}
- if(t.dataset.weatherRefresh!==undefined){wxCache=null;wxFetchedAt=0;updateWeather()}
+ const wr=t.closest&&t.closest("[data-weather-refresh]");if(wr){e.preventDefault();e.stopPropagation();wr.classList.add("spin");wxCache=null;wxFetchedAt=0;updateWeather();return}
  if(t.id==="exp"){const j=JSON.stringify(S,null,2),b=document.getElementById("bk");if(b){b.value=j;b.hidden=false}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download="bangkok-trip-backup.json";a.click()}
  if(t.id==="resetData"&&confirm("確定清除這個瀏覽器內的行程勾選、訂位與預算紀錄？此操作無法復原，建議先匯出備份。")){localStorage.removeItem(KEY);S={chk:{},open:{},res:{},exp:[],rate:0,rateDate:""};render()}
 });
@@ -1579,7 +1581,7 @@ render();
 updateItineraryHighlights();
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-(function(){const b=document.createElement("button");b.type="button";b.className="to-top";b.setAttribute("aria-label","回到頁面最上方");b.innerHTML="<i></i>";b.onclick=()=>scrollTo({top:0,behavior:"smooth"});document.body.appendChild(b);const f=()=>b.classList.toggle("on",scrollY>400);addEventListener("scroll",f,{passive:true});f()})();
+(function(){const b=document.createElement("button");b.type="button";b.className="to-top";b.setAttribute("aria-label","回到頁面最上方");b.innerHTML="<i></i>";b.onclick=()=>scrollTo({top:0,behavior:"smooth"});document.body.appendChild(b);let tm=0;const f=()=>b.classList.toggle("on",scrollY>400);addEventListener("scroll",()=>{b.classList.remove("on");clearTimeout(tm);tm=setTimeout(f,1800)},{passive:true});f()})();
 
 (function(){const r=()=>{const pn=document.getElementById("destPanel");if(pn&&!document.hidden){pn.innerHTML=destPanel();enhanceThai(pn)}};setInterval(r,60000);document.addEventListener("visibilitychange",r);document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-csub=taxi],[data-otab=cheat]"))setTimeout(()=>{if(!window.DEST_M)r()},0)},true)})();
 
