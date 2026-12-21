@@ -655,6 +655,12 @@ body.drv-open{overflow:hidden}
 .nw{white-space:nowrap;display:inline-block}.ord-sheet .ord-big{font-size:27px}
 .ord-pick{position:fixed;inset:0;z-index:190;display:flex;align-items:flex-end}.ord-pick-bg{position:absolute;inset:0;background:rgba(20,25,50,.45)}.ord-pick-in{position:relative;width:100%;box-sizing:border-box;background:#FBF8F1;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);max-height:80vh;overflow:auto}.ord-pick-in h3{margin:0 0 2px}.ord-pick-in .ord-q{margin:12px 0}
 
+/* 天氣列縮小 */
+.wx-bar{border-radius:16px;margin-bottom:12px}.wx-bar summary{grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px;row-gap:7px;min-height:0;padding:9px 12px!important}
+.wx-ic{width:34px;height:34px}.wx-ic .ti{width:20px;height:20px}
+.wx-t{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:7px}.wx-t small{grid-column:1/-1;font-size:11.5px}.wx-t b{font-size:17px}.wx-src{font-size:10.5px;padding:0 7px}
+.wx-ctl{gap:8px}.wx-tog,.wx-ib{position:relative;width:32px;height:32px}.wx-ib::after{content:"";position:absolute;inset:-6px -4px -6px -8px}.wx-ib svg{width:16px;height:16px}.wx-tog i{width:7px;height:7px;border-width:0 2px 2px 0}
+.wx-tip{padding:7px 10px;border-radius:10px;font-size:13px;line-height:1.55}.wx-tip i{margin-right:6px;padding:0 7px;font-size:11px}.wx-body{margin:0 12px 12px;padding:10px;font-size:13px}
 .jj{margin:14px 0 6px;padding-top:4px;border-top:1px solid var(--line)}
 .jj h4{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:16px;line-height:1.4;color:var(--ink)}
 .jj h4::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}.jj h4:first-child{margin-top:14px}
@@ -670,11 +676,11 @@ body.drv-open{overflow:hidden}
 .jj-zone>div{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.jj-zone>.wide{grid-column:1/-1}
 .jj-zone dt{margin:0 0 6px;font-size:13.5px;line-height:1.45}.jj-zone dd{display:flex;flex-wrap:wrap;gap:5px;margin:0}
 .jj-zone dd span{min-width:28px;padding:2px 7px;border-radius:8px;background:var(--champ);color:var(--indigo);font-size:14px;font-weight:700;line-height:1.5;text-align:center}
-.jj-list>li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--line)}.jj-list>li:first-child{border-top:0;padding-top:2px}
+.jj-list>li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:0;padding:15px 0;border-top:1px solid var(--line)}.jj-list>li:first-child{border-top:0;padding-top:2px}
 .jj-no{display:flex;align-items:baseline;justify-content:center;gap:1px;width:44px;height:44px;padding-top:9px;box-sizing:border-box;border-radius:13px;background:var(--champ);color:var(--indigo)}
 .jj-no b{font-size:18px;line-height:1.4;color:inherit}.jj-no small{font-size:11px;color:inherit}.jj-no.any b{font-size:13px;line-height:26px}
-.jj-b p{margin-top:2px;font-size:14px;line-height:1.55}
-.jj-i{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;font-size:13px;line-height:1.5;color:var(--soft)}
+.jj-list>li{row-gap:8px}.jj-list>li:has(.any) .jj-t{grid-column:2/-1}.jj-b{grid-column:1/-1}.jj-b p{font-size:14px;line-height:1.6}.jj-b .jj-r{margin-top:7px;padding:8px 10px;border-radius:10px;background:#F6EFDC;color:var(--ink)}.jj-r b{margin-right:8px;color:var(--gold-d);font-size:12.5px}
+.jj-i{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-top:1px;font-size:13px;line-height:1.5;color:var(--soft)}
 .jj-p{font-weight:700;color:var(--red)}
 .jj a.jj-map{display:grid;place-items:center;width:44px;height:44px;padding:0;box-sizing:border-box;border:0;border-radius:50%;background:linear-gradient(145deg,var(--tw2),var(--tw1));color:#fff;text-decoration:none;box-shadow:0 3px 8px rgba(51,68,122,.26);transition:transform .15s}
 .jj a.jj-map:active{transform:scale(.93)}.jj a.jj-map:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.jj a.jj-map svg{width:20px;height:20px;margin:0;color:#fff;stroke:currentColor}
@@ -897,7 +903,7 @@ FOOD.kpanich=R("K. Panich 芒果糯米飯","เค. พานิช",{q:"K. Pani
 FOOD.jj168=R("168 Thai Restaurant（Chatuchak 3 區）","ตลาดนัดจตุจักร โครงการ 3 ซอย 46/1",{q:"168 Thai Restaurant Chatuchak Weekend Market",preferred:true,other:"Time Out、Chao Phraya Times、Becoming Carmen 都有介紹",price:"多為 ฿168 起（2026/6）",dish:"帕能咖哩雞、鳳梨炒飯、泰式炒河粉",dishThai:"แพนงไก่ / ข้าวผัดสับปะรด / ผัดไทย",servingTip:"有冷氣，適合先吃飯休息再逛；招牌還有 168 炒飯。",caution:"怕辣先說少辣：เผ็ดน้อย。市集攤位可能搬家，出發前用地圖確認。",book:"現場候位",how:"Chatuchak Section 3, Soi 46/1，No. 275–276",hours:"跟著週末市集，週六、日白天"});
 FOOD.cocojj=R("Coco JJ 椰子冰淇淋","ตลาดนัดจตุจักร โครงการ 2",{q:"Coco JJ Chatuchak Weekend Market",price:"฿70，含 2 種配料（2026/7）",dish:"椰子冰淇淋",dishThai:"ไอศกรีมกะทิ",servingTip:"裝在椰子殼裡；加 1 球 +฿30，第 3 種配料起每種 +฿5。",caution:"市集裡有好幾家，看到就能買。",book:"現場排隊",how:"Chatuchak Section 2 等多家",hours:"跟著週末市集，週六、日白天"});
 FOOD.sicha=R("Sicha Premium Thai Tea","ตลาดนัดจตุจักร โครงการ 3 ซอย 46/2",{q:"Sicha Premium Thai Tea Chatuchak",price:"價格待現場確認",dish:"泰式奶茶",dishThai:"ชาไทย",caution:"茶味重、偏甜，可說少糖：หวานน้อย。",book:"現場",how:"Chatuchak Section 3, Soi 46/2，離 168 Thai Restaurant 很近",hours:"跟著週末市集，週六、日白天"});
-FOOD.maachan=R("Maa Chan Ang 傳統泰式甜點","ตลาดนัดจตุจักร โครงการ 1 ซอย 35/3",{q:"Maa Chan Ang Chatuchak Weekend Market",price:"椰奶糯米粽 ฿15／個（2026/7）",dish:"椰奶糯米粽、南瓜卡士達",dishThai:"ข้าวต้มมัด / สังขยาฟักทอง",servingTip:"不知道名字也沒關係，用手指點就可以。",caution:"多數含椰奶，天氣熱買了盡快吃。",book:"現場",how:"Chatuchak Section 3 本店；Section 1, Soi 35/3 新店",hours:"跟著週末市集，週六、日白天"});
+FOOD.maachan=R("Maa Chan Ang 傳統泰式甜點","ตลาดนัดจตุจักร โครงการ 1 ซอย 35/3",{q:"Maa Chan Ang Chatuchak Weekend Market",price:"椰奶糯米粽 ฿15／個（2026/7）",dish:"椰奶糯米粽、南瓜卡士達",dishThai:"ข้าวต้มมัด / สังขยาฟักทอง",servingTip:"不知道名字也沒關係，用手指點就可以。",caution:"多數含椰奶，天氣熱買了盡快吃。",book:"現場",how:"Chatuchak Section 3, Soi 45/1 本店；Section 1, Soi 35/3 新店",hours:"跟著週末市集，週六、日白天"});
 FOOD.beerhima=R("Beer Hima（Prachachuen 分店）","เบียร์หิมะ ประชาชื่น",{q:"Beer Hima Prachachuen Bangkok",award:"MICHELIN Bib Gourmand（2027）",price:"฿฿（Michelin）",other:"Michelin 2027 Bib Gourmand；Google 評分未查到。信用卡可付；有包廂（約 30 人）",dish:"泰南酸辣魚湯（石斑）、蝦炒苦豆蝦膏",dishThai:"แกงส้ม / กุ้งผัดสะตอ",caution:"泰南風味偏辣，先說少辣：เผ็ดน้อย。不在 Chatuchak 市集內，位於 Lat Yao 路邊餐廳。",book:"店家自行接受訂位，需電話預約 +66 2 954 3404",how:"12/21, 99/231 Thetsaban Songkhro Rd, Lat Yao, Chatuchak；離 Asok 較遠，建議用 Grab",hours:"每日 11:00–23:00（Michelin）"});
 FOOD.kinkin=R("KIN KIN Seafood（備選）","กินกิน สุขุมวิท 47",{q:"Kin Kin Seafood Sukhumvit 47 Bangkok",g:[4.8,"1,442"],other:"評分與則數來自旅遊平台彙整頁，未直接核對 Google 原頁（待確認）",price:"蟹肉炒飯兩人份約 890 泰銖（網友貼文，待確認）",dish:"蟹肉炒飯、蟹肉蛋捲、海鮮冬蔭功",dishThai:"ข้าวผัดปู / ไข่เจียวปู / ต้มยำทะเล",servingTip:"3 人建議先點蟹肉炒飯與蟹肉蛋捲分食，再依食量加湯品。",caution:"營業時間兩個來源不一致；週末人多，建議先訂位。",book:"週末建議訂位；平日午餐較空（第三方資料）",how:"855 Sukhumvit Rd（Sukhumvit 47），BTS Thong Lo 步行可達；從 Asok 搭車約 10–20 分（估算）",hours:"11:30–22:30，或午餐 11:00–14:00、晚餐 16:30–21:30（兩個來源不同，出發前確認）"});
 FOOD.gapow=R("GAPOW TAPAE（備選）","กะเพราตาแป๊ะ",{g:[4.3,"約 1,300"],q:"GAPOW TAPAE Sukhumvit 23 Bangkok",other:"Google 評分 4.3（約 1.3K 則）",price:"$（฿1–200）",dish:"碎豬肉打拋、乾式熟成牛肉打拋、酥脆五花肉打拋",dishThai:"กะเพราหมูสับ / กะเพราเนื้อดรายเอจ / กะเพราหมูกรอบ",servingTip:"一人一盤不同口味，互相換著吃；辣度可調整。",caution:"先說少辣：เผ็ดน้อย",book:"現場；訂位資訊未查到",how:"41/1 Soi Sukhumvit 23，與 Baan Khanitha 同一條巷，離飯店近",hours:"每日 09:30–15:00、16:00–20:00（2027 再確認）"});
@@ -1152,10 +1158,22 @@ function itineraryAttrs(it,date){const w=timeWindow(it);return w?` data-itinerar
 /* Chatuchak：2026 年資料整理 */
 const JJ={zone:[["服飾、設計師品牌","2 3 4"],["二手衣","5 6"],["藝術品、青瓷","7"],["編織包、皮涼鞋","10"],["香氛、藍白瓷","17"],["伴手禮","25"],["美食餐廳","3 4 27"],["餐盤、陶瓷","1 17 19 20 22 25 26"]],
  route:[["3","先吃午餐","168 Thai Restaurant → MIKAMI PRINT → 外帶 Sicha 泰奶"],["2・4","逛衣服和香氛","WEEKEND ART、Karmakamet、BLACK CACTUS，再吃 Coco JJ"],["23・24","買布包和銀飾","MACHAPA、Ngern Pageryor"],["21・26","有時間再去","champa、Nuala-Or"]],
- /* 店名, 區, 巷, 特色, 價格, 地圖(0=不放) */
- shop:[["MIKAMI PRINT","3","","手工印花帆布包、零錢包","฿100 起"],["WEEKEND ART BKK","2","Soi 41/2","寬版設計 T 恤，旁邊還有姊妹店","฿590 起"],["BLACK CACTUS","4","Soi 52/1","普普風插畫的泰國街頭品牌",""],["Weeze T 恤","","","復古插畫 T 恤，先比價再買","1 件約 ฿180・2 件 ฿300",0],["Karmakamet","2","Soi 39","泰國香氛、香包；CentralWorld 也買得到",""],["MACHAPA","23","Soi 31/5","印花布包、寮國刺繡小包","฿80 起"],["champa","21","Soi 29/4","泰文字包包和雜貨",""],["Nuala-Or","26","大路旁","泰國傳統布、藍染","฿100 多起"],["Ngern Pageryor","24","","克倫族手工銀飾",""],["Origin Ag（可選）","2","Soi 38","自己做銀戒指，要 1–1.5 小時，做了就沒什麼時間逛","฿990 起"]],
- eat:[["168 Thai Restaurant","3","Soi 46/1","午餐首選，有冷氣；帕能咖哩雞、168 炒飯","多為 ฿168 起"],["Coco JJ","2","有好幾家","椰子殼冰淇淋，含 2 種配料","฿70"],["Sicha","3","Soi 46/2","泰式奶茶專賣店",""],["Maa Chan Ang","3","1 區 Soi 35/3 也有","傳統泰式甜點、椰奶糯米粽","฿15／個"]]};
-const jjShops=a=>`<ul class="jj-list">${a.map(x=>{const n=x[0].replace(/（.*?）/g,"");return `<li><span class="jj-no${x[1]?"":" any"}">${x[1]?`<b>${x[1]}</b><small>區</small>`:"<b>多攤</b>"}</span><div class="jj-b"><strong>${x[0]}</strong><p>${x[3]}</p>${x[4]||x[2]?`<div class="jj-i">${x[4]?`<span class="jj-p">${x[4]}</span>`:""}${x[2]?`<span>${x[2]}</span>`:""}</div>`:""}</div>${x[5]===0?"":`<a class="jj-map" href="${map(n+" Chatuchak Weekend Market")}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${n}" title="開啟地圖">${TI("pin")}</a>`}</li>`}).join("")}</ul>`;
+ /* 店名, 區, 巷, 介紹, 價格, 地圖(0=不放), 大家推薦 */
+ shop:[["MIKAMI PRINT","3","","在市集開了約 14 年的日本老闆包包店，圖案都是一張張手工印的，有花草、魚、馬、恐龍。離地鐵站近，可以先買一個當購物袋。","฿100–850",1,"印花托特包（฿390 起）、零錢包、小收納包"],
+["WEEKEND ART BKK","2","Soi 41/2","夫妻開的設計 T 恤店，布料偏厚有挺度，寬版不貼身，只有單一尺寸。","฿590–1,290",1,"招牌寬版 T 恤；姊妹店的短版幾何、老虎圖案 T 恤，女生比較好穿"],
+["BLACK CACTUS","4","Soi 52/1","從洽圖洽紅到百貨公司的泰國街頭品牌，這裡是本店。插畫鮮豔搞怪，店裡還有要彎腰鑽進去的小門。","",1,"印花襯衫、帽子、頭巾、襪子"],
+["Weeze T 恤","","","最近很紅的泰文復古 T 恤，在觀光客間取代了大象褲。棉料厚、不像一般紀念 T，回台灣也能穿。","1 件約 ฿180・2 件 ฿300",0,"老虎圖案、泰文「曼谷」或「好運」字樣；短版和無袖款"],
+["Karmakamet","2","Soi 39","2001 年從洽圖洽起家的泰國香氛品牌，融合中式草本和南洋香料。當天要去的 CentralWorld 也有分店。","",1,"香包（可放 2–3 個月）、精油、護手霜（฿390–490）；香味首選招牌 JOY"],
+["MACHAPA","23","Soi 31/5","用印度手工木版印花布做包包和小物，每件花紋都有點不同，還有少見的小龍蝦、獵豹圖案。","฿80 起",1,"化妝包、托特包、寮國刺繡小包（฿80 起）、非洲花布褲"],
+["champa","21","Soi 29/4","泰文字圖案的雜貨店，2025 年搬家後空間變兩倍大，也賣少數民族刺繡小物和洋裝。","",1,"泰文字包包、寫著星期的泰文紗布手帕、辣椒圖案手帕"],
+["Nuala-Or","26","大路旁","專賣泰國各地傳統布，有藍染、蠟染和格子布，也做成衣服和包包。","฿100 多起",1,"格子布（可當圍巾、披肩）、藍染 T 恤"],
+["Ngern Pageryor","24","","克倫族手工純銀飾品專賣店，常常人很多。","",1,"手工銀戒指、手環、耳環"],
+["Origin Ag（可選）","22","Soi 30/2","自己動手做銀戒指，店員幾乎一對一教，可以刻名字或日期。要 1–1.5 小時，做了就沒什麼時間逛。2 區 Soi 38 的大店一定要預約；22 區這家可現場問，但也建議先預約。","฿990 起",1,"三人各做一只紀念戒指；現成的英文字母銀飾也很紅"]],
+ eat:[["168 Thai Restaurant","3","Soi 46/1","午餐首選，有冷氣。老城區名店的分店，店員會說英文；中午常客滿，13:30 到可能要等一下。","多為 ฿168 起",1,"168 炒飯（料很多）、鮮蝦泰式炒河粉、帕能咖哩雞"],
+["Coco JJ","2","有好幾家","裝在椰子殼裡的椰子冰淇淋，附新鮮椰肉，可選 2 種配料。","฿70",1,"原味椰子；也有芒果、泰奶口味"],
+["Sicha","3","Soi 46/2","香氣重但喝起來清爽的泰奶，店裡裝潢很漂亮。","",1,"泰式奶茶；最後會灑金箔，記得先開手機錄影"],
+["Maa Chan Ang","3","Soi 45/1","媽媽和女兒一起顧的傳統泰式甜點店，不知道名字用手指點就好。1 區 Soi 35/3 有新店，座位較寬。","฿15 起",1,"椰奶糯米粽、南瓜卡士達、芒果糯米飯"]]};
+const jjShops=a=>`<ul class="jj-list">${a.map(x=>{const n=x[0].replace(/（.*?）/g,"");return `<li><span class="jj-no${x[1]?"":" any"}">${x[1]?`<b>${x[1]}</b><small>區</small>`:"<b>多攤</b>"}</span><div class="jj-t"><strong>${x[0]}</strong>${x[4]||x[2]?`<div class="jj-i">${x[4]?`<span class="jj-p">${x[4]}</span>`:""}${x[2]?`<span>${x[2]}</span>`:""}</div>`:""}</div>${x[5]===0?"":`<a class="jj-map" href="${map(n+" Chatuchak Weekend Market")}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${n}" title="開啟地圖">${TI("pin")}</a>`}<div class="jj-b"><p>${x[3]}</p><p class="jj-r"><b>推薦</b>${x[6]}</p></div></li>`}).join("")}</ul>`;
 const jjHTML=()=>`<section class="jj"><h4>建議逛法</h4><ol class="jj-route">${JJ.route.map(r=>`<li><span class="jj-rz">${r[0]} 區</span><div><strong>${r[1]}</strong><p>${r[2]}</p></div></li>`).join("")}</ol><h4>想買什麼，去哪一區</h4><dl class="jj-zone">${JJ.zone.map(z=>{const a=z[1].split(" ");return `<div${(a.length>4||z[0]==="美食餐廳")?' class="wide"':""}><dt>${z[0]}</dt><dd>${a.map(n=>`<span>${n}</span>`).join("")}</dd></div>`}).join("")}</dl><p class="jj-note">以現場指示牌為準。寵物店大多已搬到隔壁的 Mixt Chatuchak。</p><h4>推薦逛的攤位</h4>${jjShops(JJ.shop)}<h4>推薦吃喝</h4>${jjShops(JJ.eat)}<p class="jj-note">價格與位置為 2026 年資料，攤位可能搬家，出發前點地圖圖示確認。</p></section>`;
 function card(it,id,date){
  const o=S.open[id]?" open":"",timing=itineraryAttrs(it,date),w=timeWindow(it),nowMin=bangkokMinutes(),isNow=!!(w&&dstr()===date&&nowMin>=w.start&&nowMin<w.end),badge=isNow?'<span class="now-badge">目前行程</span>':"";
