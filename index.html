@@ -991,7 +991,7 @@ const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const row=(k,v)=>v?`<div class="row"><b>${k}</b><div>${Array.isArray(v)?list(v):v}</div></div>`:"";
 const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="arc" d="M15 9.200a4 4 0 0 1 0 5.600"/><path class="arc" d="M17.600 6.500a7.800 7.800 0 0 1 0 11"/></svg>';
 const TB='<span class="tag tbc">待確認</span>';
-const TIP={sight:"M12 2.5v3.2M8.2 18C8.2 13 10 9.5 12 5.7c2 3.800 3.800 7.300 3.800 12.300M5.500 21h13M6.700 18h10.600M9.700 13.800h4.600",
+const TIP={hi:"M4 5.500h16v10.500H10l-5 4v-4H4zM8 9.300h8M8 12.300h5",sight:"M12 2.5v3.2M8.2 18C8.2 13 10 9.5 12 5.7c2 3.800 3.800 7.300 3.800 12.300M5.500 21h13M6.700 18h10.600M9.700 13.800h4.600",
 food:"M3.500 11.500h17c0 4.700-3.600 7.500-8.500 7.500s-8.500-2.800-8.500-7.500zM12 11C9.600 9 9.600 5.800 12 3c2.400 2.800 2.400 6 0 8zM7.400 11C5.900 9.600 5.900 8 6.800 6.500M16.600 11c1.500-1.400 1.500-3 .6-4.500",
 shop:"M4 10h16l-1.600 9.500H5.600zM8.500 10 11 4.500M15.500 10 13 4.500M9.500 14v2.500M14.500 14v2.500",
 air:"M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z",
@@ -1471,7 +1471,7 @@ function politeAll(){const f=ORD.pt!=="m",Q=/(ไหม|หรือเปล่
    if(c.dataset.t0===undefined)c.dataset.t0=c.dataset.copy||c.textContent.trim();
    const ro=li.querySelector(".ro");if(ro&&ro.dataset.r0===undefined)ro.dataset.r0=ro.textContent;
    let t=c.dataset.t0,r=ro?ro.dataset.r0:"",add="",rs="";
-   if(!/…$/.test(t)&&!DONE.test(t)){
+   if(!/…$/.test(t)&&!DONE.test(t)&&!/^(ช่วยด้วย|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ยี่สิบ|หนึ่งร้อย|หนึ่งพัน)$/.test(t)){
     if(Q.test(t)){add=f?"คะ":"ครับ";rs=f?" kha":" khrap"}
     else{let d="";if(/^ช่วย/.test(t)&&!/(ด้วย|หน่อย)$/.test(t)){d="ด้วย";rs=" duai"}
      if(/^(ขอ|ช่วย)/.test(t)||/(หน่อย|ด้วย)$/.test(t)||d){add=d+(f?"นะคะ":"นะครับ");rs+=f?" na kha":" na khrap"}
@@ -1730,8 +1730,11 @@ const SCAM_HTML=`<section class="cheat-card scam"><h3><span aria-hidden="true">$
 <li><b>緊急電話：</b>旅遊警察 1155（可中英語）；一般報警 191；救護車 1669。</li>
 </ul></section>`;
 function cheatHTML(){
- const IC2={"辣度":TI("chili"),"甜度與飲料":TI("cup"),"點餐與結帳":TI("food"),"信用卡與付款":TI("pay"),"飯店與行李":TI("bag"),"防詐騙與殺價":TI("shield"),"計程車・嘟嘟車":TI("taxi"),"按摩｜預約與種類":TI("massage"),"按摩｜力道與溝通":TI("massage")};
+ const IC2={"招呼與回應":TI("hi"),"聽不懂與求助":TI("hi"),"數字":TI("hi"),"辣度":TI("chili"),"甜度與飲料":TI("cup"),"點餐與結帳":TI("food"),"信用卡與付款":TI("pay"),"飯店與行李":TI("bag"),"防詐騙與殺價":TI("shield"),"計程車・嘟嘟車":TI("taxi"),"按摩｜預約與種類":TI("massage"),"按摩｜力道與溝通":TI("massage")};
  const OUT=[];const G=(t,rows,pre)=>(OUT.push([t,`<section class="cheat-card"><h3><span aria-hidden="true">${IC2[t]||""}</span>${t}</h3>${pre?`<div id="destPanel">${pre}</div>`:""}<ul>${rows.map(r=>`<li><span class="zh">${r[0]}</span><span class="th-line" lang="th">${r[1]}</span><span class="ro" lang="en">${r[2]}</span></li>`).join("")}</ul></section>`]),"");
+ G("招呼與回應",[["你好／再見","สวัสดี","sa-wat-dee"],["謝謝","ขอบคุณ","khop khun"],["對不起／不好意思","ขอโทษ","kho thot"],["沒關係","ไม่เป็นไร","mai pen rai"],["是","ใช่","chai"],["不是","ไม่ใช่","mai chai"],["可以","ได้","dai"],["不可以","ไม่ได้","mai dai"],["要","เอา","ao"],["不用了，謝謝","ไม่เอา ขอบคุณ","mai ao, khop khun"],["請問一下","ขอถามหน่อย","kho tham noi"],["我們是從台灣來的","เรามาจากไต้หวัน","rao ma jak tai-wan"]]);
+ G("聽不懂與求助",[["我聽不懂","ไม่เข้าใจ","mai khao-jai"],["我不太會說泰文","ฉันพูดภาษาไทยไม่ค่อยได้","chan phut pha-sa thai mai khoi dai"],["請再說一次","พูดอีกครั้งได้ไหม","phut ik khrang dai mai"],["請說慢一點","พูดช้าๆ หน่อย","phut cha-cha noi"],["你會說英文嗎","พูดภาษาอังกฤษได้ไหม","phut pha-sa ang-krit dai mai"],["可以寫下來嗎","ช่วยเขียนให้หน่อยได้ไหม","chuay khian hai noi dai mai"],["洗手間在哪裡","ห้องน้ำอยู่ที่ไหน","hong-nam yoo thi-nai"],["這個地方在哪裡（給對方看地圖）","ที่นี่อยู่ที่ไหน","thi-nee yoo thi-nai"],["可以拍照嗎","ถ่ายรูปได้ไหม","thai rup dai mai"],["可以幫我們拍照嗎","ช่วยถ่ายรูปให้หน่อยได้ไหม","chuay thai rup hai noi dai mai"],["救命","ช่วยด้วย","chuay duay"],["我迷路了","ฉันหลงทาง","chan long thang"],["我的護照不見了","พาสปอร์ตหาย","pas-port hai"],["請叫警察","ช่วยเรียกตำรวจ","chuay riak tam-ruat"],["請叫救護車","ช่วยเรียกรถพยาบาลด้วย","chuay riak rot pha-ya-baan duay"]]);
+ G("數字",[["多少錢","เท่าไหร่","tao-rai"],["1","หนึ่ง","neung"],["2","สอง","song"],["3","สาม","saam"],["4","สี่","see"],["5","ห้า","haa"],["6","หก","hok"],["7","เจ็ด","jet"],["8","แปด","paet"],["9","เก้า","kao"],["10","สิบ","sip"],["20","ยี่สิบ","yee-sip"],["100","หนึ่งร้อย","neung roi"],["1,000","หนึ่งพัน","neung phan"]]);
  const _x=
  G("計程車・嘟嘟車",[["請開跳表","ขอเปิดมิเตอร์","kho poet mi-ter"],["我要去這個地址（給司機看手機）","ไปที่อยู่นี้","pai thi yoo nee"],["請直接去，不要繞路","ไปตรงๆ ไม่ต้องแวะที่อื่น","pai trong trong, mai tong wae thi uen"],["請走高速公路","ขอขึ้นทางด่วน","kho kheun thang-duan"],["多少錢（嘟嘟車先問價）","ไปที่นี่เท่าไหร่","pai thi-nee tao-rai"],["請在這裡停車","จอดตรงนี้","jot trong-nee"],["請等我一下","รอสักครู่","ro sak khru"],["請找零錢","ขอทอนเงินด้วย","kho thon ngern duay"],["去素萬那普機場","ไปสนามบินสุวรรณภูมิ","pai sa-nam-bin su-wan-na-phum"]],destPanel())+
  G("辣度",[["完全不辣","ไม่เผ็ดเลย ไม่ใส่พริก","mai phet loei, mai sai phrik"],["一點點辣","เผ็ดนิดหน่อย","phet nit noi"],["少辣","เผ็ดน้อย","phet noi"],["辣椒分開","ขอพริกแยกต่างหาก","kho phrik yaek tang-haak"],["不要加辣椒","ไม่ใส่พริก","mai sai phrik"]])+
@@ -1751,8 +1754,8 @@ function cheatHTML(){
 <li><b>該就醫的情況：</b>高燒不退、血便、一直嘔吐喝不下水、明顯脫水或症狀拖超過兩三天，就去醫院，不要硬撐；記得留收據申請旅平險。</li>
 <li class="sub">這是一般旅遊常見的做法，不是醫療建議；藥品用量以藥師和藥盒說明為準，網站不提供劑量。資料：The Thaiger 2025 年 3 月 7-Eleven 藥品整理、Thailand Magazine 旅遊健康指南。</li>
 </ul></section>`]);
- const TABS=[["taxi",TI("taxi"),"交通",["計程車・嘟嘟車"]],["pay",TI("pay"),"付款",["信用卡與付款"]],["hotel",TI("bag"),"飯店",["飯店與行李"]],["spa",TI("massage"),"按摩",["按摩｜預約與種類","按摩｜力道與溝通"]],["eat",TI("food"),"點餐",["點餐與結帳","辣度","甜度與飲料"]],["med",TI("pill"),"藥局",["身體不適｜怎麼說","身體不適｜買什麼"]],["scam",TI("shield"),"防詐話術",["防詐騙與殺價"]]];
- const cs=window.CHEAT_SUB||"taxi";
+ const TABS=[["basic",TI("hi"),"基本",["招呼與回應","聽不懂與求助","數字"]],["taxi",TI("taxi"),"交通",["計程車・嘟嘟車"]],["pay",TI("pay"),"付款",["信用卡與付款"]],["hotel",TI("bag"),"飯店",["飯店與行李"]],["spa",TI("massage"),"按摩",["按摩｜預約與種類","按摩｜力道與溝通"]],["eat",TI("food"),"點餐",["點餐與結帳","辣度","甜度與飲料"]],["med",TI("pill"),"藥局",["身體不適｜怎麼說","身體不適｜買什麼"]],["scam",TI("shield"),"防詐話術",["防詐騙與殺價"]]];
+ const cs=window.CHEAT_SUB||"basic";
  return `<p class="sub">給店員看或照著唸；點喇叭可聽發音，直接點泰文可複製。</p><div class="ord-pt cheat-pt">說話方式<button type="button" data-pt="f">女生 ค่ะ</button><button type="button" data-pt="m">男生 ครับ</button></div><input id="cheatQ" class="ord-q-in" type="search" placeholder="搜尋常用句（中文、泰文或拼音）"><div id="cheatHits" hidden></div><div class="subtabs" role="tablist">${TABS.map(t=>`<button type="button" role="tab" class="${cs===t[0]?"on":""}" data-csub="${t[0]}" aria-selected="${cs===t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join("")}</div>${TABS.map(t=>`<div data-cpane="${t[0]}"${cs===t[0]?"":" hidden"}>${t[3].map(n=>(OUT.find(o=>o[0]===n)||[0,""])[1]).join("")}</div>`).join("")}`;
 
 }
